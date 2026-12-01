@@ -17,6 +17,9 @@
 #include "exchange_data.h"
 #include "PAC_cmmctr.h"
 
+#include <string>
+#include <vector>
+
 #define lua_c
 
 extern "C" 
@@ -90,6 +93,12 @@ class alarm_manager
     private:
         ///< Экземпляр Lua для работы с ошибками.
         lua_State *lua_states[ MAX_PROJECTS_CNT ];
+
+        ///< Собственные копии текстов description/group аварий: строки
+        ///< принадлежат Lua-машине и освобождаются ей в любой момент, а
+        ///< хост читает их после возврата get_alarms().
+        std::vector<std::string> alarm_descr[ MAX_PROJECTS_CNT ];
+        std::vector<std::string> alarm_group[ MAX_PROJECTS_CNT ];
     };
 
 #endif // ERRORS_MANAGER_H
