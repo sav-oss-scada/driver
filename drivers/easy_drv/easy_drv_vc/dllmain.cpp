@@ -34,7 +34,7 @@ PAC_cmmctr_group *g_PAC_descriptions = 0;   ///< Контроллеры сервера.
 
 alarm_manager    *g_alarm_manager = 0;            ///< Работа с ошибками контроллеров.
 alarm            *g_alarms[ MAX_PROJECTS_CNT ];   ///< Ошибки контроллеров.
-u_int_2           g_alarms_id[ MAX_PROJECTS_CNT ];///< Ошибки контроллеров.
+unsigned int      g_alarms_id[ MAX_PROJECTS_CNT ];///< Ошибки контроллеров.
 
 //-Данные для потоков, работающие с контроллерами.
 bool   g_thread_is_terminated[ MAX_PROJECTS_CNT ]       = { 0 };
@@ -136,14 +136,11 @@ uintptr_t WINAPI PAC_control_thread( LPVOID lpParameter )
                 {
                 if ( 0 == PAC->get_connection_state() )
                     {
-                    g_alarm_manager->add_no_PAC_connection_error( PAC->get_name(), 
-                        PAC->get_description_id(), PAC->get_address(),
-                        PAC->get_PAC_protocol_version() );
+                    PAC->add_no_PAC_connection_error();
                     }
                 else
                     {
-                    g_alarm_manager->remove_no_PAC_connection_error(
-                        PAC->get_description_id() );
+                    PAC->remove_no_PAC_connection_error();
                     }
 
                 server_PACs_connection_state[ PAC->get_description_id() ] = 
@@ -648,8 +645,17 @@ int final()
     }
 //-----------------------------------------------------------------------------
 EXPORT int __stdcall get_alarms( unsigned char PAC_id, all_alarm &alarms )
-    {   
-    if ( g_PAC_descriptions->get_PAC( PAC_id ) == 0 ) 
+    {
+    alarms.alarms = 0;
+    alarms.cnt    = 0;
+    alarms.id     = 0;
+
+    if ( g_PAC_descriptions == 0 )
+        {
+        return 0;
+        }
+
+    if ( g_PAC_descriptions->get_PAC( PAC_id ) == 0 )
         {
         return 0;
         }

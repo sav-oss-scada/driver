@@ -892,6 +892,42 @@ int PAC_cmmctr::get_alarms(all_alarm& alarms)
 
     return 0;
     }
+
+// Поток контроля состояния связи меняет набор аварий в той же машине
+// Lua, что и поток обмена: пишем только под эксклюзивной блокировкой.
+int PAC_cmmctr::add_no_PAC_connection_error()
+    {
+    if ( dev_synch_access == NULL || g_alarm_manager == NULL )
+        {
+        return 1;
+        }
+
+    dev_synch_access->WaitToWrite();
+
+    int res = g_alarm_manager->add_no_PAC_connection_error( get_name(),
+        get_description_id(), get_address(), get_PAC_protocol_version() );
+
+    dev_synch_access->Done();
+
+    return res;
+    }
+
+int PAC_cmmctr::remove_no_PAC_connection_error()
+    {
+    if ( dev_synch_access == NULL || g_alarm_manager == NULL )
+        {
+        return 1;
+        }
+
+    dev_synch_access->WaitToWrite();
+
+    int res = g_alarm_manager->remove_no_PAC_connection_error(
+        get_description_id() );
+
+    dev_synch_access->Done();
+
+    return res;
+    }
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 PAC_cmmctr_group::PAC_cmmctr_group()
@@ -921,7 +957,12 @@ PAC_cmmctr* PAC_cmmctr_group::add_PAC( char* const PAC_address,
 //-----------------------------------------------------------------------------
 PAC_cmmctr* PAC_cmmctr_group::get_PAC( int descr_id )
     {
-    return PAC_descriptions[ descr_id ];    
+    if ( descr_id < 0 || descr_id >= MAX_PAC_DESCR_NUMBER )
+        {
+        return 0;
+        }
+
+    return PAC_descriptions[ descr_id ];
     }
 //-----------------------------------------------------------------------------
 int PAC_cmmctr_group::remove_PAC( UCHAR PAC_descr_id )
