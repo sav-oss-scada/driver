@@ -303,7 +303,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
         }
 #endif // DEBUG_LUA_MEM
 
-    u_int_2 id = 0;
+    unsigned int id = 0;
     bool meta_ok = true;
 
     lua_getfield( lua_state, LUA_GLOBALSINDEX, "get_alarms_id" );
@@ -326,7 +326,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
         }
     else
         {
-        id = ( u_int_2 ) tolua_tonumber( lua_state, -1, 0 );
+        id = ( unsigned int ) tolua_tonumber( lua_state, -1, 0 );
         lua_remove( lua_state, -1 );
         }
 

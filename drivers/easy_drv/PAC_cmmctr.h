@@ -233,6 +233,13 @@ class PAC_cmmctr
 
         int get_alarms(all_alarm& alarms);
 
+        // Авария отсутствия связи для потока, не удерживающего
+        // блокировку: методы сами захватывают эксклюзивный доступ к
+        // состоянию Lua этого контроллера.
+        int add_no_PAC_connection_error();
+
+        int remove_no_PAC_connection_error();
+
     protected:
 
             CSWMRG* dev_synch_access; ///< Синхронизация обращений к Lua.

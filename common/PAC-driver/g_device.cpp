@@ -169,7 +169,10 @@ long device_communicator::write_devices_states_service(
 #ifdef DEBUG_DEV_CMCTR
             printf( "CMD_GET_PAC_ERRORS\n" );
 #endif
-            static u_int_2 errors_id = get_millisec() % 100;
+            // id снимка и счётчик его, породивший, - 32-битные: в Lua-текст id
+            // пишется десятичным числом, а 16-битный счётчик обернулся
+            // бы через 65536 изменений и мог совпасть с закешированным.
+            static unsigned int errors_id = get_millisec() % 100;
 
             unsigned char project_descr_id = data[ 1 ];
             char *str = ( char* ) outdata;
@@ -180,9 +183,9 @@ long device_communicator::write_devices_states_service(
             answer_size += sprintf( str + answer_size, "alarms[ %d ] = \n  {",
                 project_descr_id );
 
-            u_int_2         err_id = 0;
-            static u_int_2  prev_PAC_err_id = 0;
-            static u_int_2  prev_dev_err_id = 0;
+            unsigned int    err_id = 0;
+            static unsigned int  prev_PAC_err_id = 0;
+            static unsigned int  prev_dev_err_id = 0;
 
             int err_size =
                 PAC_critical_errors_manager::get_instance()->save_as_Lua_str(
@@ -207,7 +210,7 @@ long device_communicator::write_devices_states_service(
                     }
                 }
 
-            answer_size += sprintf( str + answer_size, "  %s %d,\n", "id =", errors_id );
+            answer_size += sprintf( str + answer_size, "  %s %u,\n", "id =", errors_id );
             answer_size += sprintf( str + answer_size, "  %s\n", "}" );
 
 #ifdef DEBUG_DEV_CMCTR

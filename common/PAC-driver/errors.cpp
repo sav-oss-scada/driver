@@ -347,7 +347,7 @@ errors_manager::errors_manager(): errors_id( 0 )
     {
     }
 //-----------------------------------------------------------------------------
-int errors_manager::save_as_Lua_str( char *str, u_int_2 &id )
+int errors_manager::save_as_Lua_str( char *str, unsigned int &id )
     {
     int res = 0;
     str[ 0 ] = 0;

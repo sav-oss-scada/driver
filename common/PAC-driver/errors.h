@@ -349,7 +349,7 @@ class errors_manager
         ///
         /// @return < 0 - ошибка.
         /// @return   0 - ок.
-        int save_as_Lua_str( char *str, u_int_2 &id );
+        int save_as_Lua_str( char *str, unsigned int &id );
 
         /// @brief Обновление состояния ошибок.
         void evaluate();
@@ -376,7 +376,7 @@ class errors_manager
         static errors_manager* get_instance();
 
     private:
-        u_int_2 errors_id; // Cостояние ошибок.
+        unsigned int errors_id; // Состояние ошибок.
 
         /// Единственный экземпляр класса.
         static auto_smart_ptr < errors_manager > instance;
