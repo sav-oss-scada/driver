@@ -211,6 +211,7 @@ int alarm_manager::add_no_PAC_connection_error( const char *PAC_name,
     delete [] g_alarms[ project_description_id ];
     g_alarms[ project_description_id ] = 0;
     g_alarms_id[ project_description_id ] = 0;
+    g_alarms_cnt[ project_description_id ] = 0;
     alarm_descr[ project_description_id ].clear();
     alarm_group[ project_description_id ].clear();
 
@@ -252,6 +253,7 @@ int alarm_manager::remove_no_PAC_connection_error( UINT project_description_id )
     delete [] g_alarms[ project_description_id ];
     g_alarms[ project_description_id ] = 0;
     g_alarms_id[ project_description_id ] = 0;
+    g_alarms_cnt[ project_description_id ] = 0;
     alarm_descr[ project_description_id ].clear();
     alarm_group[ project_description_id ].clear();
 
@@ -286,6 +288,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 #endif // DEBUG_LUA_MEM
 
     u_int_2 id = 0;
+    bool meta_ok = true;
 
     lua_getfield( lua_state, LUA_GLOBALSINDEX, "get_alarms_id" );
     lua_pushnumber( lua_state, project_description_id );
@@ -303,6 +306,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 #ifdef DEBUG
         DebugBreak();
 #endif // DEBUG
+        meta_ok = false;
         }
     else
         {
@@ -328,6 +332,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 #ifdef DEBUG
         DebugBreak();
 #endif // DEBUG
+        meta_ok = false;
         }
     else
         {
@@ -337,6 +342,18 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 
     if ( alarms_cnt > MAX_ALARMS_CNT )
         alarms_cnt = MAX_ALARMS_CNT;
+
+    // Не удалось прочитать метаданные снимка: не трогаем старый и отдаём
+    // последний целый (или пустой, если целого ещё нет). Преходящая ошибка
+    // скрипта не должна превращаться в «аварий нет» или в обрезанный снимок.
+    if ( !meta_ok )
+        {
+        project_alarms.alarms = g_alarms[ project_description_id ];
+        project_alarms.cnt    = g_alarms_cnt[ project_description_id ];
+        project_alarms.id     = g_alarms_id[ project_description_id ];
+
+        return 0;
+        }
 
     //Проверка на равенство уже полученных ошибок.
     if ( g_alarms[ project_description_id ] != 0 )
@@ -351,22 +368,21 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
             }
         }
 
-    delete [] g_alarms[ project_description_id ];
-    g_alarms[ project_description_id ] = 0;
-    alarm_descr[ project_description_id ].clear();
-    alarm_group[ project_description_id ].clear();
-
-    unsigned int filled = 0;
-    const unsigned int requested = alarms_cnt;
+    // Новый снимок собирается отдельно от старого: кэшем и ответом хосту
+    // становится только полностью собранный массив get_alarm(). Иначе
+    // обрезанный снимок остался бы в кэшах (наш и на стороне хоста) под id
+    // целого.
+    bool complete = true;
+    alarm *new_alarms = 0;
+    std::vector<std::string> new_descr, new_group;
 
     if ( alarms_cnt )
         {
-        g_alarms[ project_description_id ] = new alarm[ alarms_cnt ];
-        memset( g_alarms[ project_description_id ], 0,
-            sizeof( alarm ) * alarms_cnt );
+        new_alarms = new alarm[ alarms_cnt ];
+        memset( new_alarms, 0, sizeof( alarm ) * alarms_cnt );
 
-        alarm_descr[ project_description_id ].resize( alarms_cnt );
-        alarm_group[ project_description_id ].resize( alarms_cnt );
+        new_descr.resize( alarms_cnt );
+        new_group.resize( alarms_cnt );
 
         for ( unsigned int i = 0; i < alarms_cnt; i++ )
             {
@@ -387,6 +403,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 #ifdef DEBUG
                 DebugBreak();
 #endif // DEBUG
+                complete = false;
                 break;
                 }
 
@@ -394,28 +411,24 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
             lua_remove( lua_state, -1 );
 
             // get_alarm() может вернуть nil (дырка в таблице или ошибка
-            // скрипта) — NULL в снимок не пускаем.
-            alarm &dst_alarm = g_alarms[ project_description_id ][ filled ];
+            // скрипта) — пустая запись вместо разыменования NULL.
+            alarm &dst_alarm = new_alarms[ i ];
             if ( src_alarm != 0 )
                 dst_alarm = *src_alarm;
 
-            // Описание и группа принадлежат Lua-машине (её строки, собираемые
-            // мусор), а хост читает их после возврата get_alarms(): копируем
+            // Описание и группа принадлежат Lua-машине (её строки собираются
+            // в мусор), а хост читает их после возврата get_alarms(): копируем
             // тексты в собственную память.
-            alarm_descr[ project_description_id ][ filled ] =
-                ( ( src_alarm != 0 && src_alarm->description != 0 )
-                    ? src_alarm->description : "" );
-            alarm_group[ project_description_id ][ filled ] =
-                ( ( src_alarm != 0 && src_alarm->group != 0 )
-                    ? src_alarm->group : "" );
+            std::string &descr = new_descr[ i ];
+            std::string &group = new_group[ i ];
+
+            descr = ( ( src_alarm != 0 && src_alarm->description != 0 )
+                ? src_alarm->description : "" );
+            group = ( ( src_alarm != 0 && src_alarm->group != 0 )
+                ? src_alarm->group : "" );
 
             if ( PAC_protocol_version > G_NON_UNICODE_VERSION )
                 {
-                std::string &descr =
-                    alarm_descr[ project_description_id ][ filled ];
-                std::string &group =
-                    alarm_group[ project_description_id ][ filled ];
-
                 std::vector<char> tmp( descr.size() + 1 );
                 if ( convert_utf8_to_windows1251( descr.c_str(), &tmp[ 0 ],
                         tmp.size() ) == 1 )
@@ -427,25 +440,43 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
                     group.assign( &tmp[ 0 ] );
                 }
 
-            dst_alarm.description =
-                (char*)alarm_descr[ project_description_id ][ filled ].c_str();
-            dst_alarm.group =
-                (char*)alarm_group[ project_description_id ][ filled ].c_str();
+            // Транспорт передаёт строки фиксированными приёмниками:
+            // load_from_stream() на стороне хоста memcpy-ит их в буферы
+            // MAX_DESCR_LEN / MAX_GROUP_LEN без проверки границ.
+            if ( descr.size() > MAX_DESCR_LEN - 1 )
+                descr.resize( MAX_DESCR_LEN - 1 );
+            if ( group.size() > MAX_GROUP_LEN - 1 )
+                group.resize( MAX_GROUP_LEN - 1 );
 
-            ++filled;
+            dst_alarm.description = (char*)descr.c_str();
+            dst_alarm.group       = (char*)group.c_str();
             }
-
-        // Хосту передаём только реально заполненные записи.
-        alarms_cnt = filled;
         }
 
-    // Если скрипт оборвался на середине, снимок неполный: под тем же id его не кешируем.
-    g_alarms_id[ project_description_id ] = ( filled == requested ) ? id : 0;
-    g_alarms_cnt[ project_description_id ] = alarms_cnt;
+    if ( complete )
+        {
+        delete [] g_alarms[ project_description_id ];
+        alarm_descr[ project_description_id ].clear();
+        alarm_group[ project_description_id ].clear();
+
+        g_alarms[ project_description_id ] = new_alarms;
+        new_alarms = 0;
+        alarm_descr[ project_description_id ].swap( new_descr );
+        alarm_group[ project_description_id ].swap( new_group );
+
+        g_alarms_id[ project_description_id ]  = id;
+        g_alarms_cnt[ project_description_id ] = alarms_cnt;
+        }
+    else
+        {
+        // Ошибка скрипта на середине: старый целый снимок остаётся кэшем
+        // и ответом, черновик выбрасываем.
+        delete [] new_alarms;
+        }
 
     project_alarms.alarms = g_alarms[ project_description_id ];
-    project_alarms.cnt    = alarms_cnt;
-    project_alarms.id     = id;
+    project_alarms.cnt    = g_alarms_cnt[ project_description_id ];
+    project_alarms.id     = g_alarms_id[ project_description_id ];
 
     return 0;
     }
