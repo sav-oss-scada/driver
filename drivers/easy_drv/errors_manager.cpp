@@ -88,6 +88,11 @@ static const char *bug_log_pac_address( UINT project_description_id )
 /// Количество записей в сохранённом снимке g_alarms[...].
 static unsigned int g_alarms_cnt[ MAX_PROJECTS_CNT ] = { 0 };
 
+///< Публикуемая хосту «генерация» снимка: любое изменение набора аварий
+///< увеличивает её на единицу. Кэш pipe-клиента (EasyDrv) устроен по id,
+///< поэтому id обязан меняться всегда, когда изменилось содержимое.
+static unsigned int g_pub_id[ MAX_PROJECTS_CNT ] = { 0 };
+
 alarm_manager::alarm_manager()
     {
     for ( int i = 0; i < MAX_PROJECTS_CNT; i++ )
@@ -114,6 +119,11 @@ alarm_manager::alarm_manager()
         }
 
     memset( g_alarms, 0, sizeof( g_alarms ) );
+
+    // Начинаем последовательность не с нуля: после перезапуска драйвера
+    // не должны попасть в id, закешированный хостом от прошлого процесса.
+    for ( int i = 0; i < MAX_PROJECTS_CNT; i++ )
+        g_pub_id[ i ] = ( unsigned int )GetTickCount() + ( unsigned )i;
     }
 //-----------------------------------------------------------------------------
 alarm_manager::~alarm_manager()
@@ -171,8 +181,11 @@ int alarm_manager::add_no_PAC_connection_error( const char *PAC_name,
 
     off = append_fmt( str, C_STR_SZ, off,
         "alarms[ %u ] = {}\n", (unsigned)project_description_id );
+    // Жёсткий id совпадал с id предыдущего снимка, и кэш pipe-клиента
+    // не перечитывал аварии: выдаём новую генерацию.
     off = append_fmt( str, C_STR_SZ, off,
-        "alarms[ %u ].id = 1\n", (unsigned)project_description_id );
+        "alarms[ %u ].id = %u\n", (unsigned)project_description_id,
+        ++g_pub_id[ project_description_id ] );
     off = append_fmt( str, C_STR_SZ, off,
         "alarms[ %u ][ 1 ] = {\n", (unsigned)project_description_id );
     off = append_fmt( str, C_STR_SZ, off,
@@ -231,7 +244,8 @@ int alarm_manager::remove_no_PAC_connection_error( UINT project_description_id )
     off = append_fmt( str, C_STR_SZ, off,
         "alarms[ %u ] = {}\n", (unsigned)project_description_id );
     off = append_fmt( str, C_STR_SZ, off,
-        "alarms[ %u ].id = 2\n", (unsigned)project_description_id );
+        "alarms[ %u ].id = %u\n", (unsigned)project_description_id,
+        ++g_pub_id[ project_description_id ] );
 
     lua_State* lua_state = lua_states[ project_description_id ];
     int res = luaL_dostring( lua_state, str );
@@ -350,7 +364,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
         {
         project_alarms.alarms = g_alarms[ project_description_id ];
         project_alarms.cnt    = g_alarms_cnt[ project_description_id ];
-        project_alarms.id     = g_alarms_id[ project_description_id ];
+        project_alarms.id     = g_pub_id[ project_description_id ];
 
         return 0;
         }
@@ -362,7 +376,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
             {
             project_alarms.alarms = g_alarms[ project_description_id ];
             project_alarms.cnt    = g_alarms_cnt[ project_description_id ];
-            project_alarms.id     = id;
+            project_alarms.id     = g_pub_id[ project_description_id ];
 
             return 0;
             }
@@ -378,8 +392,8 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 
     if ( alarms_cnt )
         {
-        new_alarms = new alarm[ alarms_cnt ];
-        memset( new_alarms, 0, sizeof( alarm ) * alarms_cnt );
+        // Инициализация значением: alarm - POD, обнуляются все поля (в nil-записи попадают именно они).
+        new_alarms = new alarm[ alarms_cnt ]();
 
         new_descr.resize( alarms_cnt );
         new_group.resize( alarms_cnt );
@@ -466,6 +480,9 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 
         g_alarms_id[ project_description_id ]  = id;
         g_alarms_cnt[ project_description_id ] = alarms_cnt;
+
+        // Содержимое изменилось - хост обязан принять снимок с новым id.
+        ++g_pub_id[ project_description_id ];
         }
     else
         {
@@ -476,7 +493,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
 
     project_alarms.alarms = g_alarms[ project_description_id ];
     project_alarms.cnt    = g_alarms_cnt[ project_description_id ];
-    project_alarms.id     = g_alarms_id[ project_description_id ];
+    project_alarms.id     = g_pub_id[ project_description_id ];
 
     return 0;
     }
