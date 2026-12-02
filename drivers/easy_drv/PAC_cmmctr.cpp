@@ -941,6 +941,13 @@ PAC_cmmctr_group::PAC_cmmctr_group()
 PAC_cmmctr* PAC_cmmctr_group::add_PAC( char* const PAC_address, 
     char* const PAC_name, UCHAR PAC_descr_id, int PAC_port, int timeout )
     {
+    // Список описаний содержит MAX_PAC_DESCR_NUMBER элементов, а номер
+    // описания приходит из тегов: не пишем за концом массива.
+    if ( PAC_descr_id >= MAX_PAC_DESCR_NUMBER )
+        {
+        return 0;
+        }
+
     //Создаем новый коммуникатор.
     PAC_cmmctr *res = new PAC_cmmctr( PAC_address, PAC_name, PAC_descr_id,
         PAC_port, timeout );  
@@ -967,6 +974,11 @@ PAC_cmmctr* PAC_cmmctr_group::get_PAC( int descr_id )
 //-----------------------------------------------------------------------------
 int PAC_cmmctr_group::remove_PAC( UCHAR PAC_descr_id )
     {
+    if ( PAC_descr_id >= MAX_PAC_DESCR_NUMBER )
+        {
+        return 1;
+        }
+
     delete PAC_descriptions[PAC_descr_id];
     PAC_descriptions[PAC_descr_id] = 0;
     

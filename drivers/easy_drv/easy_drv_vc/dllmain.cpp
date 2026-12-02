@@ -265,7 +265,7 @@ int get_tag_value( double &res, char* str_res, in_tag_info &tag, TAG_VAL_TYPE ta
     // не найдена, добавляется новый тег (9), который всегда возвращает 
     // значение 0.
 
-    if ( tag.PAC_descr_id > PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER ) //1
+    if ( tag.PAC_descr_id >= PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER ) //1
         {
         snprintf( bug_log::msg, bug_log::C_MSG_SIZE, 
             "Ошибка get_tag_value(...) - номер описания PAC %d превышает допустимый %d!",
@@ -650,29 +650,39 @@ EXPORT int __stdcall get_alarms( unsigned char PAC_id, all_alarm &alarms )
     alarms.cnt    = 0;
     alarms.id     = 0;
 
-    if ( g_PAC_descriptions == 0 )
+    // Список описаний может быть удален при выгрузке драйвера,
+    // держим его пока ищем контроллер и читаем его аварии.
+    g_sync_PAC.WaitToRead();
+    if ( g_PAC_descriptions != 0 )
         {
-        return 0;
+        PAC_cmmctr *PAC = g_PAC_descriptions->get_PAC( PAC_id );
+        if ( PAC != 0 )
+            {
+            PAC->get_alarms( alarms );
+            }
         }
+    g_sync_PAC.Done();
 
-    if ( g_PAC_descriptions->get_PAC( PAC_id ) == 0 )
-        {
-        return 0;
-        }
-
-    g_PAC_descriptions->get_PAC( PAC_id )->get_alarms( alarms );
-    return 0;        
+    return 0;
     }
 //-----------------------------------------------------------------------------
 EXPORT int __stdcall set_alarm_cmd( unsigned char PAC_id, int count,
     error_cmd *errors )
-    {   
-    if ( g_PAC_descriptions->get_PAC( PAC_id ) != 0 )
-        {
-        g_PAC_descriptions->get_PAC( PAC_id )->set_alarm_cmd( count, errors );
-        return EXIT_SUCCESS;
-        }        
+    {
+    int res = EXIT_FAILURE;
 
-    return EXIT_FAILURE;
+    g_sync_PAC.WaitToRead();
+    if ( g_PAC_descriptions != 0 )
+        {
+        PAC_cmmctr *PAC = g_PAC_descriptions->get_PAC( PAC_id );
+        if ( PAC != 0 )
+            {
+            PAC->set_alarm_cmd( count, errors );
+            res = EXIT_SUCCESS;
+            }
+        }
+    g_sync_PAC.Done();
+
+    return res;
     }
 //-----------------------------------------------------------------------------
