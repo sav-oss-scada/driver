@@ -34,7 +34,9 @@ static void lua_escape_string( char *dst, size_t dst_sz, const char *src )
             rep = "\\t";
         else if ( *c < 0x20 )
             {
-            snprintf( esc, sizeof( esc ), "\\%03o", *c );
+            // Lua 5.1 llex.c readescape() parses \ddd as a decimal
+            // number, so format the escape in decimal to stay lossless.
+            snprintf( esc, sizeof( esc ), "\\%03u", ( unsigned )*c );
             rep = esc;
             }
 
