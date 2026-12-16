@@ -1,4 +1,4 @@
-#ifndef RRU4API_H
+ï»¿#ifndef RRU4API_H
 #define RRU4API_H
 // ----------------------------------------------------------------------------
 //
@@ -10,7 +10,7 @@
 // Version v1.0
 //
 // Author:	Dipl.-Ing. (FH) Holger Busse
-//			Dipl.-Ing. Sebastian Dreyßig
+//			Dipl.-Ing. Sebastian DreyÐ¯ig
 //
 // (c) 2008 - 2018 KATHREIN Sachsen GmbH
 // ----------------------------------------------------------------------------
@@ -240,7 +240,7 @@
 	CMD_HSM_SetWrappingKey,								// 0x1006 (nur Generation 3)
 	CMD_HSM_SetAESKey,									// 0x1007 (nur Generation 3)
 
-	// Befehl für Protokolltunnel Interprozesskommunikation
+	// Befehl fÑŒr Protokolltunnel Interprozesskommunikation
 	CMD_KBRPTInterProcComm = 0x3FFF,					// 0x3FFF
 
 	// RRU4 Befehlsantworten
@@ -579,8 +579,8 @@
 {
 	MT_DSB = 0,		// Zweiseitenbandmodulation
 	MT_PRA,			// PR-ASK Modulation
-	MT_SSB,			// Einseitenbandmodulation (momentan nicht unterstützt)
-	MT_EXT,			// R1000-externe Zweiseitenbandmodulation (momentan nicht unterstützt)
+	MT_SSB,			// Einseitenbandmodulation (momentan nicht unterstÑŒtzt)
+	MT_EXT,			// R1000-externe Zweiseitenbandmodulation (momentan nicht unterstÑŒtzt)
 	MT_Last
 } tModulationType;
 
@@ -687,10 +687,10 @@
 // ----------------------------------------------------------------------------
 // Extended-Result-Flag
 // (Das Extended-Result-Flag legt fest, welche Informationen innerhalb der
-// Erweiterten Ergebnisdaten übertragen werden. Ist ein Bit gesetzt, wird
-// die entsprechende Information übertragen.)
+// Erweiterten Ergebnisdaten ÑŒbertragen werden. Ist ein Bit gesetzt, wird
+// die entsprechende Information ÑŒbertragen.)
 
-// Makros für den Zugriff auf das Extended-Result-Flag
+// Makros fÑŒr den Zugriff auf das Extended-Result-Flag
 #define ERF_MASK_A		0x01	// Antenne
 #define ERF_MASK_R		0x02	// RSSI-Wert
 #define ERF_MASK_T		0x04	// Zeitstempel
@@ -744,20 +744,20 @@
 // ============================================================================
 // Kathrein RFID Antenna Interface (KRAI)
 
-// Makros für die Einstellung der Antennenpolarisation
+// Makros fÑŒr die Einstellung der Antennenpolarisation
 
-// WiRa 70° KRAI
+// WiRa 70Â° KRAI
 #define KRAI_POLARIZATION_RHCP		0x01
 #define KRAI_POLARIZATION_LHCP		0x02
 #define KRAI_POLARIZATION_HP		0x04
 #define KRAI_POLARIZATION_VP		0x08
 
-// WiRa 30° CSB KRAI
+// WiRa 30Â° CSB KRAI
 #define KRAI_DIRECTION_LEFT			0x01
 #define KRAI_DIRECTION_CENTER		0x02
 #define KRAI_DIRECTION_RIGHT		0x04
 
-// Enum für die LED-Funktion der KRAI-Antennen mit konfigurierbaren LEDs
+// Enum fÑŒr die LED-Funktion der KRAI-Antennen mit konfigurierbaren LEDs
 
 #if defined _MSC_VER || defined __GNUG__ || defined __BCPLUSPLUS__
 	typedef enum : TByte
@@ -835,7 +835,7 @@
 } tAESMode;
 
 // ============================================================================
-// allgemeine Daten für die Konfiguration von I/O-Karten
+// allgemeine Daten fÑŒr die Konfiguration von I/O-Karten
 
 #if defined _MSC_VER || defined __GNUG__ || defined __BCPLUSPLUS__
 	typedef enum : TByte
@@ -863,16 +863,16 @@
 #endif
 {
 	IOCS_NotSpecified = 0,
-	IOCS_KBP,					// *** veraltet, wird ab Firmwareversion 1.50.00 nicht mehr unterstützt ***
-	IOCS_STDPRTCL,				// *** veraltet, wird ab Firmwareversion 1.50.00 nicht mehr unterstützt ***
-	IOCS_KBRP,					// Kathrein Burgstädt Reader Protokoll (KBRP)
-	IOCS_KBRPNHS,				// Kathrein Burgstädt Reader Protokoll (KBRP) ohne Handshake
-	IOCS_KBRPETH,				// Kathrein Burgstädt Reader Protokoll (KBRP) für Ethernetverbindungen
+	IOCS_KBP,					// *** veraltet, wird ab Firmwareversion 1.50.00 nicht mehr unterstÑŒtzt ***
+	IOCS_STDPRTCL,				// *** veraltet, wird ab Firmwareversion 1.50.00 nicht mehr unterstÑŒtzt ***
+	IOCS_KBRP,					// Kathrein BurgstÐ´dt Reader Protokoll (KBRP)
+	IOCS_KBRPNHS,				// Kathrein BurgstÐ´dt Reader Protokoll (KBRP) ohne Handshake
+	IOCS_KBRPETH,				// Kathrein BurgstÐ´dt Reader Protokoll (KBRP) fÑŒr Ethernetverbindungen
 	IOCS_Last
 } tIOCardService;
 
 // ----------------------------------------------------------------------------
-// Daten für den Zugriff auf I/O-Module mit UART
+// Daten fÑŒr den Zugriff auf I/O-Module mit UART
 
 #if defined _MSC_VER || defined __GNUG__ || defined __BCPLUSPLUS__
 	typedef enum : TByte
@@ -925,7 +925,7 @@
 	UFC_Last
 } tUartFlowControl;
 
-// Konfigurationsdaten für den UART
+// Konfigurationsdaten fÑŒr den UART
 typedef struct
 {
 	TDWord udwBaudRate;
@@ -936,12 +936,12 @@ typedef struct
 } tUartConfig;
 
 // ============================================================================
-// Daten für den Zugriff auf das GPIO-Modul
+// Daten fÑŒr den Zugriff auf das GPIO-Modul
 
 #define GPIOMAXNUMBEROFINPUTS		16
 #define GPIOMAXNUMBEROFOUTPUTS		16
 
-// Funktionen für digitalen Ausgang
+// Funktionen fÑŒr digitalen Ausgang
 #if defined _MSC_VER || defined __GNUG__ || defined __BCPLUSPLUS__
 	typedef enum : TByte
 #else
@@ -974,49 +974,49 @@ typedef struct
 	TWord uwTimeToSwitchOff;
 } tGPIOOutputConfig;
 
-// Konfigurationsstruktur (abzurufen über die Funktion "GetIOCardHwConfig")
+// Konfigurationsstruktur (abzurufen ÑŒber die Funktion "GetIOCardHwConfig")
 typedef struct
 {
-	// Strukturgröße
+	// StrukturgrÑ†Ð¯e
 	TWord uwSizeOfStruct;
 
 	// Invertierungsflags
 	TWord uwLogicalInputInvert;
 	TWord uwLogicalOutputInvert;
 
-	// Konfigurationsdaten für die Eingänge
+	// Konfigurationsdaten fÑŒr die EingÐ´nge
 	tGPIOInputConfig stGPIOInputConfig[GPIOMAXNUMBEROFINPUTS];
 
-	// Konfigurationsdaten für die Ausgänge
+	// Konfigurationsdaten fÑŒr die AusgÐ´nge
 	tGPIOOutputConfig stGPIOOutputConfig[GPIOMAXNUMBEROFOUTPUTS];
 
-	// Prüfsumme
+	// PrÑŒfsumme
 	TWord uwCRC;
 } tGPIOConfig;
 
 // ============================================================================
-// Makro für I/O-Karten welche eine LED-Ausgabe enthalten
+// Makro fÑŒr I/O-Karten welche eine LED-Ausgabe enthalten
 
 #define IOCARDMAXNUMBEROFLEDS			5
 
 // ============================================================================
-// Konfigurationsdaten für I/O-Module welche nur LED-Ausgänge als vom Reader
-// ansteuerbare Funktionalität bereitstellen (z.B. GPIO-KaCom Generation 2).
+// Konfigurationsdaten fÑŒr I/O-Module welche nur LED-AusgÐ´nge als vom Reader
+// ansteuerbare FunktionalitÐ´t bereitstellen (z.B. GPIO-KaCom Generation 2).
 
 typedef struct
 {
-	// Strukturgröße
+	// StrukturgrÑ†Ð¯e
 	TWord uwSizeOfStruct;
 
-	// Konfigurationsdaten für die Ausgänge
+	// Konfigurationsdaten fÑŒr die AusgÐ´nge
 	tGPIOOutputConfig stLEDOutputConfig[IOCARDMAXNUMBEROFLEDS];
 
-	// Prüfsumme
+	// PrÑŒfsumme
 	TWord uwCRC;
 } tIOModLEDConfig;
 
 // ============================================================================
-// Konfigurationsdaten für den Zugriff auf das Ethernet-Modul
+// Konfigurationsdaten fÑŒr den Zugriff auf das Ethernet-Modul
 
 #define ETHERNETCONFIG_CONFIGBIT_USEDHCP		0x01
 #define ETHERNETCONFIG_CONFIGBIT_USEIPV6		0x02
@@ -1024,7 +1024,7 @@ typedef struct
 
 typedef struct
 {
-	// Strukturgröße
+	// StrukturgrÑ†Ð¯e
 	TWord uwSizeOfStruct;
 
 	// IPv6 und DHCP verwenden
@@ -1055,37 +1055,37 @@ typedef struct
 		} stIPv6;
 	} ustIPSettings;
 
-	// Konfigurationsdaten für die Ausgänge
+	// Konfigurationsdaten fÑŒr die AusgÐ´nge
 	tGPIOOutputConfig stLEDOutputConfig[IOCARDMAXNUMBEROFLEDS];
 
-	// Prüfsumme
+	// PrÑŒfsumme
 	TWord uwCRC;
 } tEthernetConfig;
 
 // ============================================================================
-// Konfigurationsdaten für den Zugriff auf das RS232-Modul
+// Konfigurationsdaten fÑŒr den Zugriff auf das RS232-Modul
 
 typedef struct
 {
-	// Strukturgröße
+	// StrukturgrÑ†Ð¯e
 	TWord uwSizeOfStruct;
 
-	// Konfigurationsdaten für den UART
+	// Konfigurationsdaten fÑŒr den UART
 	tUartConfig stUartConfig;
 
-	// Konfigurationsdaten für die Ausgänge
+	// Konfigurationsdaten fÑŒr die AusgÐ´nge
 	tGPIOOutputConfig stLEDOutputConfig[IOCARDMAXNUMBEROFLEDS];
 
-	// Prüfsumme
+	// PrÑŒfsumme
 	TWord uwCRC;
 } tRS232Config;
 
 // ============================================================================
-// Konfigurationsdaten für den Zugriff auf das RS485/422-Modul
+// Konfigurationsdaten fÑŒr den Zugriff auf das RS485/422-Modul
 
 typedef struct
 {
-	// Strukturgröße
+	// StrukturgrÑ†Ð¯e
 	TWord uwSizeOfStruct;
 
 	// Umschaltung RS485 <-> RS422, Aktivierung Pull-Ups und Abschlusswiderstand
@@ -1096,41 +1096,41 @@ typedef struct
 		TBool bTerminatingResistor;
 	} stCardConfig;
 
-	// Konfigurationsdaten für den UART
+	// Konfigurationsdaten fÑŒr den UART
 	tUartConfig stUartConfig;
 
-	// Konfigurationsdaten für die Ausgänge
+	// Konfigurationsdaten fÑŒr die AusgÐ´nge
 	tGPIOOutputConfig stLEDOutputConfig[IOCARDMAXNUMBEROFLEDS];
 
-	// Prüfsumme
+	// PrÑŒfsumme
 	TWord uwCRC;
 } tRS485Config;
 
 // ============================================================================
-// GPIO-Konfiguration für das RRU RFID-Modul
+// GPIO-Konfiguration fÑŒr das RRU RFID-Modul
 
 #define RRUMODNUMBEROFINPUTANDOUTPUT		4
 
-// Konfigurationsstruktur (abzurufen über die Funktion "GetIOCardHwConfig")
+// Konfigurationsstruktur (abzurufen ÑŒber die Funktion "GetIOCardHwConfig")
 typedef struct
 {
-	// Strukturgröße
+	// StrukturgrÑ†Ð¯e
 	TWord uwSizeOfStruct;
 
 	// Invertierungsflags
 	TByte ubLogicalInputInvert;
 	TByte ubLogicalOutputInvert;
 
-	// Konfigurationsdaten für die Eingänge
+	// Konfigurationsdaten fÑŒr die EingÐ´nge
 	struct
 	{
 		TWord uwDebounceTimeValue;
 	} stGPIOInputConfig[RRUMODNUMBEROFINPUTANDOUTPUT];
 
-	// Konfigurationsdaten für die Ausgänge
+	// Konfigurationsdaten fÑŒr die AusgÐ´nge
 	tGPIOOutputConfig stGPIOOutputConfig[RRUMODNUMBEROFINPUTANDOUTPUT];
 
-	// Prüfsumme
+	// PrÑŒfsumme
 	TWord uwCRC;
 } tRRUModGPIOConfig;
 

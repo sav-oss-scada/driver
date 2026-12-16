@@ -1,4 +1,4 @@
-// dllmain.cpp : Defines the entry point for the DLL application.
+п»ї// dllmain.cpp : Defines the entry point for the DLL application.
 #include "windows.h"
 
 #include "SWMRG.h"
@@ -68,7 +68,7 @@ BOOL APIENTRY DllMain( HMODULE hModule,
                 return false;
                 }
 
-            hRes = _Module.Init( 0, ( HINSTANCE ) hModule );            // Инициализируем модуль.
+            hRes = _Module.Init( 0, ( HINSTANCE ) hModule );            // РРЅРёС†РёР°Р»РёР·РёСЂСѓРµРј РјРѕРґСѓР»СЊ.
             ATLASSERT( SUCCEEDED( hRes ) );
             
             SecureZeroMemory( &g_overlap, sizeof( g_overlap ) );
@@ -123,7 +123,7 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 
             bug_log::free_instance();
 
-            _Module.Term(); // Завершаем программу.
+            _Module.Term(); // Р—Р°РІРµСЂС€Р°РµРј РїСЂРѕРіСЂР°РјРјСѓ.
             //MessageBox( 0 , "Final", "Ok", 0 );
             break;
         }
@@ -140,7 +140,7 @@ CString FormatErrorMessage(DWORD ErrorCode)
     if ( !nMsgLen )
         return _T( "FormatMessage fail" );
     
-    //Удаляем CR\LF.
+    //РЈРґР°Р»СЏРµРј CR\LF.
     if ( nMsgLen > 2 )
         {
         pMsgBuf[ nMsgLen - 1 ] = 0;
@@ -176,7 +176,7 @@ int connect_to_srv()
         {
         if ( is_srv_connect_err == 0 )
             {
-            err_str.Format( _T( "Нет подключения к сервису. %s" ),
+            err_str.Format( _T( "РќРµС‚ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє СЃРµСЂРІРёСЃСѓ. %s" ),
                 FormatErrorMessage( GetLastError() ) );     
             BUG_LOG.set_error( is_srv_connect_err, "Driver", "", err_str );
             }
@@ -198,7 +198,7 @@ int connect_to_srv()
         {
         if ( is_srv_connect_err == 0 )
             {
-            err_str.Format( _T( "Нет подключения к сервису. %s" ),
+            err_str.Format( _T( "РќРµС‚ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє СЃРµСЂРІРёСЃСѓ. %s" ),
                 FormatErrorMessage( GetLastError() ) );      
             BUG_LOG.set_error( is_srv_connect_err, "Driver", "", err_str );
             }
@@ -224,7 +224,7 @@ void* transact_pipe( void* buff, int size )
     BOOL fSuccess; 
     DWORD cbRead; 
 
-    #pragma chMSG( Добавить проверки на переполнение буфера )
+    #pragma chMSG( Р”РѕР±Р°РІРёС‚СЊ РїСЂРѕРІРµСЂРєРё РЅР° РїРµСЂРµРїРѕР»РЅРµРЅРёРµ Р±СѓС„РµСЂР° )
     const int BUFSIZE = 30 * 1024;
 
     static char chReadBuf[ BUFSIZE ];
@@ -289,7 +289,7 @@ void* transact_pipe( void* buff, int size )
             }
         }
 
-    bug_log::msg.Format( _T( "Нет ответа от сервиса. %s" ),
+    bug_log::msg.Format( _T( "РќРµС‚ РѕС‚РІРµС‚Р° РѕС‚ СЃРµСЂРІРёСЃР°. %s" ),
         FormatErrorMessage( GetLastError() ) );
     BUG_LOG.add_warning_msg( "Driver", "" );
 
@@ -298,15 +298,15 @@ void* transact_pipe( void* buff, int size )
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение значения тега на основе его полного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Внутренняя функция библиотеки.
+/// Р’РЅСѓС‚СЂРµРЅРЅСЏСЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag             - полное описание тега.
-/// @param [in] tag_type        - тип значения тега.
-/// @param [in] use_only_tag_id - использовать только номер тега.
+/// @param [in] tag             - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+/// @param [in] tag_type        - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
+/// @param [in] use_only_tag_id - РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ С‚РѕР»СЊРєРѕ РЅРѕРјРµСЂ С‚РµРіР°.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 void* get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type, 
                     GET_TAG_RES &res_get_tag,
                     bool use_only_tag_id = false )
@@ -380,15 +380,15 @@ void* get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type,
     return res;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение значения тега на основе его id.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ id.
 ///
-/// Внутренняя функция библиотеки.
+/// Р’РЅСѓС‚СЂРµРЅРЅСЏСЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag             - полное описание тега.
-/// @param [in] tag_type        - тип значения тега.
-/// @param [in] use_only_tag_id - использовать только номер тега.
+/// @param [in] tag             - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+/// @param [in] tag_type        - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
+/// @param [in] use_only_tag_id - РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ С‚РѕР»СЊРєРѕ РЅРѕРјРµСЂ С‚РµРіР°.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 void* get_tag_value_by_id( UINT tag_id, UCHAR PAC_description_id,
                           TAG_VAL_TYPE tag_type, 
                           GET_TAG_RES &res_get_tag )
@@ -486,16 +486,16 @@ enum SET_TAG_VAL_TYPE
     T_FLOAT,
     };
 //-----------------------------------------------------------------------------
-/// @brief Запись в тег.
+/// @brief Р—Р°РїРёСЃСЊ РІ С‚РµРі.
 ///
-/// Внутренняя функция библиотеки.
+/// Р’РЅСѓС‚СЂРµРЅРЅСЏСЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag_name            - имя тега.
-/// @param [in] PAC_description_id  - номер описания PAC.
-/// @param [in] value               - новое значение тега.
-/// @param [in] tag_type            - тип значения тега.
+/// @param [in] tag_name            - РёРјСЏ С‚РµРіР°.
+/// @param [in] PAC_description_id  - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ PAC.
+/// @param [in] value               - РЅРѕРІРѕРµ Р·РЅР°С‡РµРЅРёРµ С‚РµРіР°.
+/// @param [in] tag_type            - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
 ///
-/// @return 0 - ок.
+/// @return 0 - РѕРє.
 int set_tag( const char *tag_name, UCHAR PAC_description_id, void *value, 
             TAG_VAL_TYPE tag_type )
     {
@@ -538,7 +538,7 @@ EXPORT int __stdcall init_driver_thread( int prj_id )
         if ( BUG_LOG.init_window_complete() )
             {         
             bug_log::msg.Format( 
-                _T( "Драйвер для узла базы каналов [ $%X ] загружен." ), 
+                _T( "Р”СЂР°Р№РІРµСЂ РґР»СЏ СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ [ $%X ] Р·Р°РіСЂСѓР¶РµРЅ." ), 
                 prj_id );
 
             BUG_LOG.add_msg( "Driver", "" );
@@ -552,7 +552,7 @@ EXPORT int __stdcall init_driver_thread( int prj_id )
 EXPORT int __stdcall stop_driver_thread( int prj_id )
     {
     bug_log::msg.Format( 
-        _T( "Драйвер для узла базы каналов [ $%X ] выгружен." ), 
+        _T( "Р”СЂР°Р№РІРµСЂ РґР»СЏ СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ [ $%X ] РІС‹РіСЂСѓР¶РµРЅ." ), 
         prj_id );
 
     BUG_LOG.add_msg( "Driver", "" );
@@ -567,13 +567,13 @@ EXPORT int __stdcall stop_driver_thread( int prj_id )
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение значения тега на основе его полного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT double __stdcall get_value( in_tag_info &tag )
     {
     GET_TAG_RES res_get_tag;
@@ -589,7 +589,7 @@ EXPORT double __stdcall get_value( in_tag_info &tag )
             {
             wchar_t tmp[ 50 ];
             mbstowcs( tmp, tag.tag_name, sizeof( tmp ) );
-            bug_log::msg.Format( _T( "Тег \"%s\" не найден!" ), tmp );
+            bug_log::msg.Format( _T( "РўРµРі \"%s\" РЅРµ РЅР°Р№РґРµРЅ!" ), tmp );
             BUG_LOG.add_msg_once( tag.PAC_name, tag.PAC_address );
             }
         }
@@ -597,17 +597,17 @@ EXPORT double __stdcall get_value( in_tag_info &tag )
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение значения тега на основе его частичного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ С‡Р°СЃС‚РёС‡РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in]  tag_id - номер тега.
-/// @param [in]  PAC_description_id - номер описания контроллера 
-/// (узла базы каналов).
-/// @param [out] result - признак удачной записи значения тега:
-/// 1 - неудачно, 0 - ок.
+/// @param [in]  tag_id - РЅРѕРјРµСЂ С‚РµРіР°.
+/// @param [in]  PAC_description_id - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ РєРѕРЅС‚СЂРѕР»Р»РµСЂР° 
+/// (СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ).
+/// @param [out] result - РїСЂРёР·РЅР°Рє СѓРґР°С‡РЅРѕР№ Р·Р°РїРёСЃРё Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°:
+/// 1 - РЅРµСѓРґР°С‡РЅРѕ, 0 - РѕРє.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT double __stdcall get_value2( UINT tag_id, UCHAR PAC_description_id,
                                    UCHAR &result )
     {
@@ -670,13 +670,13 @@ EXPORT double __stdcall get_value2( UINT tag_id, UCHAR PAC_description_id,
     return tag_val;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение строкового значения тега на основе его полного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ СЃС‚СЂРѕРєРѕРІРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT char* __stdcall get_str_value( in_tag_info &tag )
     {
     GET_TAG_RES res_get_tag;
@@ -692,7 +692,7 @@ EXPORT char* __stdcall get_str_value( in_tag_info &tag )
             {
             wchar_t tmp[ 50 ];
             mbstowcs( tmp, tag.tag_name, sizeof( tmp ) );
-            bug_log::msg.Format( _T( "Тег \"%s\" не найден!" ), tmp );
+            bug_log::msg.Format( _T( "РўРµРі \"%s\" РЅРµ РЅР°Р№РґРµРЅ!" ), tmp );
             BUG_LOG.add_msg_once( tag.PAC_name, tag.PAC_address );
             }
         }
@@ -700,17 +700,17 @@ EXPORT char* __stdcall get_str_value( in_tag_info &tag )
     return ( char* ) res;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение строкового значения тега на основе его частичного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ СЃС‚СЂРѕРєРѕРІРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ С‡Р°СЃС‚РёС‡РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in]  tag_id - номер тега.
-/// @param [in]  PAC_description_id - номер описания контроллера 
-/// (узла базы каналов).
-/// @param [out] result - признак удачной записи значения тега:
-/// 1 - неудачно, 0 - ок.
+/// @param [in]  tag_id - РЅРѕРјРµСЂ С‚РµРіР°.
+/// @param [in]  PAC_description_id - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ РєРѕРЅС‚СЂРѕР»Р»РµСЂР° 
+/// (СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ).
+/// @param [out] result - РїСЂРёР·РЅР°Рє СѓРґР°С‡РЅРѕР№ Р·Р°РїРёСЃРё Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°:
+/// 1 - РЅРµСѓРґР°С‡РЅРѕ, 0 - РѕРє.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT char* __stdcall get_str_value2( UINT tag_id, UCHAR PAC_description_id,
                                       UCHAR &result )
     {
@@ -732,28 +732,28 @@ EXPORT char* __stdcall get_str_value2( UINT tag_id, UCHAR PAC_description_id,
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Запись в тег на основе его полного описания.
+/// @brief Р—Р°РїРёСЃСЊ РІ С‚РµРі РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
-/// @param [in] value - записываемое в тег значение.
-/// @param [in] type - тип значения тега.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+/// @param [in] value - Р·Р°РїРёСЃС‹РІР°РµРјРѕРµ РІ С‚РµРі Р·РЅР°С‡РµРЅРёРµ.
+/// @param [in] type - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
 ///
-/// @return Новое значение тега.
+/// @return РќРѕРІРѕРµ Р·РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT int __stdcall set_value( in_tag_info &tag, double value, TAG_VAL_TYPE type )
     {
     return set_tag( tag.tag_name, tag.PAC_descr_id, &value, T_NUMBER );    
     }
 //-----------------------------------------------------------------------------
-/// @brief Запись в строковый тег на основе его полного описания.
+/// @brief Р—Р°РїРёСЃСЊ РІ СЃС‚СЂРѕРєРѕРІС‹Р№ С‚РµРі РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
-/// @param [in] str_value - записываемое в тег значение.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+/// @param [in] str_value - Р·Р°РїРёСЃС‹РІР°РµРјРѕРµ РІ С‚РµРі Р·РЅР°С‡РµРЅРёРµ.
 ///
-/// @return Признак успешной записи: 0 - ок, 1 - ошибка.
+/// @return РџСЂРёР·РЅР°Рє СѓСЃРїРµС€РЅРѕР№ Р·Р°РїРёСЃРё: 0 - РѕРє, 1 - РѕС€РёР±РєР°.
 EXPORT int __stdcall set_str_value( in_tag_info &tag, char *str_value )
     {
     return set_tag( tag.tag_name, tag.PAC_descr_id, str_value, T_STRING );

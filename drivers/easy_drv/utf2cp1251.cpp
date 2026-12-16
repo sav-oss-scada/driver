@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 
 typedef struct ConvLetter {
     char win1251;
@@ -78,7 +78,7 @@ int convert_utf8_to_windows1251(const char* utf8, char* windows1251, size_t n)
         char postfix = utf8[i + 2];
         if (prefix == '\xE2' && suffix == '\x84' && postfix == '\x96')
             {
-            windows1251[j] = '�';
+            windows1251[j] = '№';
             i++;
             goto NEXT_LETTER;
             }

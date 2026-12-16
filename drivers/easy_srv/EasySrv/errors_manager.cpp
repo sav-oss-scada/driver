@@ -1,16 +1,16 @@
-#include "errors_manager.h"
+п»ї#include "errors_manager.h"
 
 #if _MSC_VER == 1700
 #define snprintf _snprintf
 #endif // _MSC_VER
 
-alarm_manager *g_alarm_manager; ///< Работа с ошибками контроллеров.
+alarm_manager *g_alarm_manager; ///< Р Р°Р±РѕС‚Р° СЃ РѕС€РёР±РєР°РјРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
 
 alarm   g_alarms[ MAX_PROJECTS_CNT ][ MAX_ALARMS_CNT ];
 int     g_active_alarms_cnt[ MAX_PROJECTS_CNT ];
 int     g_active_alarms_id[ MAX_PROJECTS_CNT ];
 
-extern PAC_cmmctr_group *g_PAC_descriptions;		///< Контроллеры сервера.
+extern PAC_cmmctr_group *g_PAC_descriptions;		///< РљРѕРЅС‚СЂРѕР»Р»РµСЂС‹ СЃРµСЂРІРµСЂР°.
 
 extern int  tolua_PAC_dev_open ( lua_State* tolua_S );
 //-----------------------------------------------------------------------------
@@ -166,10 +166,10 @@ int alarm_manager::add_no_PAC_connection_error( const char *PAC_name,
 
     sprintf( str + strlen( str ), "%s\n", "{" );
     sprintf( str + strlen( str ), "%s%s%s\n", 
-        "description = \"Нет связи с контроллером проекта '", PAC_name, "'!\"," );
+        "description = \"РќРµС‚ СЃРІСЏР·Рё СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј РїСЂРѕРµРєС‚Р° '", PAC_name, "'!\"," );
 
     sprintf( str + strlen( str ), "%s\n", "type        = AT_SPECIAL," );
-    sprintf( str + strlen( str ), "%s\n", "group       = 'Авария'," );
+    sprintf( str + strlen( str ), "%s\n", "group       = 'РђРІР°СЂРёСЏ'," );
     sprintf( str + strlen( str ), "%s\n", "priority    = 1," );
     sprintf( str + strlen( str ), "%s\n", "state       = AS_ALARM," );
     sprintf( str + strlen( str ), "%s\n", "}" );
@@ -281,7 +281,7 @@ int alarm_manager::add_PAC_errors( const char *LUA_str,
     gc_counter++;
     if ( gc_counter > AM_GARBAGE_CYCLE )
         {
-        // Полная уборка мусора каждые n итераций.
+        // РџРѕР»РЅР°СЏ СѓР±РѕСЂРєР° РјСѓСЃРѕСЂР° РєР°Р¶РґС‹Рµ n РёС‚РµСЂР°С†РёР№.
         //lua_gc( lua_state, LUA_GCCOLLECT, 0 ); 
         gc_counter = 0;
         }

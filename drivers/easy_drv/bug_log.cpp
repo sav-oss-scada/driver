@@ -1,4 +1,4 @@
-//#include "bug_log.h"
+п»ї//#include "bug_log.h"
 //
 //#include <algorithm>
 
@@ -50,7 +50,7 @@ LRESULT bug_log_wnd::on_close(UINT, WPARAM, LPARAM, BOOL& bHandled )
     {
     if ( is_close )
         {        
-        bHandled = false; //Будет выполнен обработчик по умолчанию, уничтожающий окно.        
+        bHandled = false; //Р‘СѓРґРµС‚ РІС‹РїРѕР»РЅРµРЅ РѕР±СЂР°Р±РѕС‚С‡РёРє РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ, СѓРЅРёС‡С‚РѕР¶Р°СЋС‰РёР№ РѕРєРЅРѕ.        
         }
     else
         {
@@ -77,7 +77,7 @@ void bug_log_wnd::create( CString window_title )
     RECT rc;
     GetClientRect( &rc );
     CRect rect( rc.right / 2 - 50, rc.bottom - 50, rc.right / 2 + 50, rc.bottom - 10 ); 
-    clear_btn.Create( m_hWnd, rect, "Очистить", WS_VISIBLE | WS_CHILD | 
+    clear_btn.Create( m_hWnd, rect, "РћС‡РёСЃС‚РёС‚СЊ", WS_VISIBLE | WS_CHILD | 
         BS_PUSHBUTTON, 0, 100 );
 
     is_close = 0; 
@@ -210,11 +210,11 @@ bug_log_wnd::~bug_log_wnd()
 uintptr_t WINAPI bug_log::bug_log_thread( LPVOID lpParameter )
     {	
     bug_log_window = new bug_log_wnd();
-    bug_log_window->create();           // Создаём окно приложения.
+    bug_log_window->create();           // РЎРѕР·РґР°С‘Рј РѕРєРЅРѕ РїСЂРёР»РѕР¶РµРЅРёСЏ.
     is_init_window = 1;
 
-    CMessageLoop loop;                  // Запускаем цикл сообщений
-    BUG_LOG.add_msg( _T( "Driver" ), _T(""), _T( "Инициализация завершена." ) );
+    CMessageLoop loop;                  // Р—Р°РїСѓСЃРєР°РµРј С†РёРєР» СЃРѕРѕР±С‰РµРЅРёР№
+    BUG_LOG.add_msg( _T( "Driver" ), _T(""), _T( "РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ Р·Р°РІРµСЂС€РµРЅР°." ) );
 
     _Module.AddMessageLoop( &loop );
     loop.Run(); 
@@ -393,7 +393,7 @@ bug_log::bug_log()
 
     if ( bug_log_file.open( path ) )
         {       
-        sprintf_s( msg, 200, "Не удалось открыть файл логов %s!",
+        sprintf_s( msg, 200, "РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» Р»РѕРіРѕРІ %s!",
             path );
         add_warning_msg( "Driver", msg );                
         }
@@ -501,14 +501,14 @@ BOOL list_message_data::Initialise()
 
     SetImageList( m_ilItemImages );
 
-    AddColumn( _T( "Дата" ), 70 );
-    AddColumn( _T( "Время" ), 55 );
-    AddColumn( _T( "Объект" ), 145 );
-    AddColumn( _T( "IP адрес" ), 80 );
+    AddColumn( _T( "Р”Р°С‚Р°" ), 70 );
+    AddColumn( _T( "Р’СЂРµРјСЏ" ), 55 );
+    AddColumn( _T( "РћР±СЉРµРєС‚" ), 145 );
+    AddColumn( _T( "IP Р°РґСЂРµСЃ" ), 80 );
 #ifdef DEBUG
-    AddColumn( _T( "Сообщение" ), 450 );
+    AddColumn( _T( "РЎРѕРѕР±С‰РµРЅРёРµ" ), 450 );
 #else
-    AddColumn( _T( "Сообщение" ), 400 );
+    AddColumn( _T( "РЎРѕРѕР±С‰РµРЅРёРµ" ), 400 );
 #endif // DEBUG      
 
     return CListImpl< list_message_data >::Initialise();

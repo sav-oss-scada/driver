@@ -1,4 +1,4 @@
-// dllmain.cpp : Defines the entry point for the DLL application.
+п»ї// dllmain.cpp : Defines the entry point for the DLL application.
 #include "stdafx.h"
 
 #pragma comment(linker, "/export:get_alarms=_get_alarms@8")
@@ -19,33 +19,33 @@
 
 #define EXPORT extern "C" __declspec (dllexport)
 
-/// @brief Типы значения тега.
+/// @brief РўРёРїС‹ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
 enum TAG_VAL_TYPE
     {
-    T_NUMBER,///< Вещественное (float, 32 бита).
-    T_STRING,///< Строка.
+    T_NUMBER,///< Р’РµС‰РµСЃС‚РІРµРЅРЅРѕРµ (float, 32 Р±РёС‚Р°).
+    T_STRING,///< РЎС‚СЂРѕРєР°.
     };
 //-----------------------------------------------------------------------------
 int final();
 
 uintptr_t WINAPI PAC_control_thread( LPVOID lpParameter );
 //-----------------------------------------------------------------------------
-PAC_cmmctr_group *g_PAC_descriptions = 0;   ///< Контроллеры сервера.
+PAC_cmmctr_group *g_PAC_descriptions = 0;   ///< РљРѕРЅС‚СЂРѕР»Р»РµСЂС‹ СЃРµСЂРІРµСЂР°.
 
-alarm_manager    *g_alarm_manager = 0;            ///< Работа с ошибками контроллеров.
-alarm            *g_alarms[ MAX_PROJECTS_CNT ];   ///< Ошибки контроллеров.
-u_int_2           g_alarms_id[ MAX_PROJECTS_CNT ];///< Ошибки контроллеров.
+alarm_manager    *g_alarm_manager = 0;            ///< Р Р°Р±РѕС‚Р° СЃ РѕС€РёР±РєР°РјРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
+alarm            *g_alarms[ MAX_PROJECTS_CNT ];   ///< РћС€РёР±РєРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
+u_int_2           g_alarms_id[ MAX_PROJECTS_CNT ];///< РћС€РёР±РєРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
 
-//-Данные для потоков, работающие с контроллерами.
+//-Р”Р°РЅРЅС‹Рµ РґР»СЏ РїРѕС‚РѕРєРѕРІ, СЂР°Р±РѕС‚Р°СЋС‰РёРµ СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°РјРё.
 bool   g_thread_is_terminated[ MAX_PROJECTS_CNT ]       = { 0 };
 HANDLE g_commctr_threads_array[ MAX_PROJECTS_CNT + 1 ]  = { 0 };
 int    g_chbase_nodes_cont_count                        = 0;
 
-/// @brief Синхронизатор доступа к PAC-ам.
+/// @brief РЎРёРЅС…СЂРѕРЅРёР·Р°С‚РѕСЂ РґРѕСЃС‚СѓРїР° Рє PAC-Р°Рј.
 CSWMRG g_sync_PAC;
 
 //-----------------------------------------------------------------------------
-// Используется для проверки соответствия DLL и версии в PAC.
+// РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РїСЂРѕРІРµСЂРєРё СЃРѕРѕС‚РІРµС‚СЃС‚РІРёСЏ DLL Рё РІРµСЂСЃРёРё РІ PAC.
 extern const u_int_2 G_CURRENT_PROTOCOL_VERSION;
 
 const int MAX_STR_RES_LENGTH = 2000;
@@ -61,13 +61,13 @@ BOOL APIENTRY DllMain( HMODULE hModule,
     case DLL_PROCESS_ATTACH:
         try
             {
-            hRes = _Module.Init( 0, (HINSTANCE)hModule );            // Инициализируем модуль.
+            hRes = _Module.Init( 0, (HINSTANCE)hModule );            // РРЅРёС†РёР°Р»РёР·РёСЂСѓРµРј РјРѕРґСѓР»СЊ.
             ATLASSERT( SUCCEEDED( hRes ) );
 
             BUG_LOG.get_instance();
 
-            g_PAC_descriptions = new PAC_cmmctr_group(); //Контроллеры сервера.
-            g_alarm_manager    = new alarm_manager();    //Работа с ошибками контроллеров.
+            g_PAC_descriptions = new PAC_cmmctr_group(); //РљРѕРЅС‚СЂРѕР»Р»РµСЂС‹ СЃРµСЂРІРµСЂР°.
+            g_alarm_manager    = new alarm_manager();    //Р Р°Р±РѕС‚Р° СЃ РѕС€РёР±РєР°РјРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
 
             memset( g_alarms_id, 0, sizeof( g_alarms_id ) );
             }
@@ -83,9 +83,9 @@ BOOL APIENTRY DllMain( HMODULE hModule,
             }
 
 
-        //Создаем поток, который будет следить, есть ли связь с 
-        // контроллерами. В случае ее пропадания\появления 
-        // устанавливать\сбрасывать соответствующую ошибку.
+        //РЎРѕР·РґР°РµРј РїРѕС‚РѕРє, РєРѕС‚РѕСЂС‹Р№ Р±СѓРґРµС‚ СЃР»РµРґРёС‚СЊ, РµСЃС‚СЊ Р»Рё СЃРІСЏР·СЊ СЃ 
+        // РєРѕРЅС‚СЂРѕР»Р»РµСЂР°РјРё. Р’ СЃР»СѓС‡Р°Рµ РµРµ РїСЂРѕРїР°РґР°РЅРёСЏ\РїРѕСЏРІР»РµРЅРёСЏ 
+        // СѓСЃС‚Р°РЅР°РІР»РёРІР°С‚СЊ\СЃР±СЂР°СЃС‹РІР°С‚СЊ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰СѓСЋ РѕС€РёР±РєСѓ.
         g_commctr_threads_array[ MAX_PROJECTS_CNT ] = 
             chBEGINTHREADEX( 0, 0, PAC_control_thread, 0, 0, 0 ); //
         break;
@@ -101,7 +101,7 @@ BOOL APIENTRY DllMain( HMODULE hModule,
 
         bug_log::free_instance();
 
-        _Module.Term(); // Завершаем программу.
+        _Module.Term(); // Р—Р°РІРµСЂС€Р°РµРј РїСЂРѕРіСЂР°РјРјСѓ.
         //MessageBox( 0 , "Final", "Ok", 0 );
         break;
         }
@@ -122,7 +122,7 @@ uintptr_t WINAPI PAC_control_thread( LPVOID lpParameter )
             break;
             }
 
-        //-Проверяем состояния всех контроллеров.
+        //-РџСЂРѕРІРµСЂСЏРµРј СЃРѕСЃС‚РѕСЏРЅРёСЏ РІСЃРµС… РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
         for ( unsigned int i = 0; i < PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER; i++ )
             {   
             PAC_cmmctr *PAC = g_PAC_descriptions->get_PAC( i );
@@ -161,12 +161,12 @@ uintptr_t WINAPI PAC_control_thread( LPVOID lpParameter )
 //-----------------------------------------------------------------------------
 uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
     {		        
-//#pragma chMSG( Тестирование комментария! )
+//#pragma chMSG( РўРµСЃС‚РёСЂРѕРІР°РЅРёРµ РєРѕРјРјРµРЅС‚Р°СЂРёСЏ! )
 
     PAC_cmmctr *PAC_com = ( PAC_cmmctr* ) lpParameter;
     int res;
 
-    // 1 - интервал опроса контроллера.
+    // 1 - РёРЅС‚РµСЂРІР°Р» РѕРїСЂРѕСЃР° РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
     int sleep_time = 210;                            //1
     if ( PAC_com->get_cmmctr()->get_timeout() > 2000 )
         {
@@ -178,29 +178,29 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
         }
 
     sprintf_s( bug_log::msg, bug_log::C_MSG_SIZE, 
-        "Поток работы с описанием PAC [ $%X ] запущен. Порт - %d, интервал опроса - %d мсек.",
+        "РџРѕС‚РѕРє СЂР°Р±РѕС‚С‹ СЃ РѕРїРёСЃР°РЅРёРµРј PAC [ $%X ] Р·Р°РїСѓС‰РµРЅ. РџРѕСЂС‚ - %d, РёРЅС‚РµСЂРІР°Р» РѕРїСЂРѕСЃР° - %d РјСЃРµРє.",
         PAC_com->get_description_id(), PAC_com->get_cmmctr()->get_port(),sleep_time );
     BUG_LOG.add_msg( PAC_com->get_name(), PAC_com->get_address() );
 
     
     while ( !g_thread_is_terminated[ PAC_com->get_description_id() ] )
         {
-        res = PAC_com->get_PAC_info();//Получение информации от PAC.
+        res = PAC_com->get_PAC_info();//РџРѕР»СѓС‡РµРЅРёРµ РёРЅС„РѕСЂРјР°С†РёРё РѕС‚ PAC.
         if ( res <= 0 )
             {
             Sleep( 2 * sleep_time );
             continue;
             }
 
-        //Состояния устройств будут доступны после того, как мы получим 
-        //всю необходимую информацию от контроллера.
+        //РЎРѕСЃС‚РѕСЏРЅРёСЏ СѓСЃС‚СЂРѕР№СЃС‚РІ Р±СѓРґСѓС‚ РґРѕСЃС‚СѓРїРЅС‹ РїРѕСЃР»Рµ С‚РѕРіРѕ, РєР°Рє РјС‹ РїРѕР»СѓС‡РёРј 
+        //РІСЃСЋ РЅРµРѕР±С…РѕРґРёРјСѓСЋ РёРЅС„РѕСЂРјР°С†РёСЋ РѕС‚ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
         snprintf( bug_log::msg, bug_log::C_MSG_SIZE, 
-            "Устройства PAC изменились." );
+            "РЈСЃС‚СЂРѕР№СЃС‚РІР° PAC РёР·РјРµРЅРёР»РёСЃСЊ." );
         BUG_LOG.add_msg( PAC_com->get_name(), PAC_com->get_address() );
 
-        PAC_com->clear_tags(); // Очищаем все теги проекта.
+        PAC_com->clear_tags(); // РћС‡РёС‰Р°РµРј РІСЃРµ С‚РµРіРё РїСЂРѕРµРєС‚Р°.
 
-        //Пытаемся получить все устройства контроллера.
+        //РџС‹С‚Р°РµРјСЃСЏ РїРѕР»СѓС‡РёС‚СЊ РІСЃРµ СѓСЃС‚СЂРѕР№СЃС‚РІР° РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
         while ( !g_thread_is_terminated[ PAC_com->get_description_id() ] )   
             {            
             res = PAC_com->get_PAC_devices();
@@ -208,7 +208,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
             if ( PAC_cmmctr::LOAD_OK == res )
                 {
                 snprintf( bug_log::msg, bug_log::C_MSG_SIZE,
-                    "Получены устройства PAC." );
+                    "РџРѕР»СѓС‡РµРЅС‹ СѓСЃС‚СЂРѕР№СЃС‚РІР° PAC." );
                 BUG_LOG.add_msg( PAC_com->get_name(), PAC_com->get_address() );                
                 break;
                 }  
@@ -216,7 +216,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
             Sleep( sleep_time );
             }
 
-        //Пытаемся получить состояния всех устройств контроллера.
+        //РџС‹С‚Р°РµРјСЃСЏ РїРѕР»СѓС‡РёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёСЏ РІСЃРµС… СѓСЃС‚СЂРѕР№СЃС‚РІ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
         while ( !g_thread_is_terminated[ PAC_com->get_description_id() ] )   
             {
             Sleep( sleep_time );
@@ -227,7 +227,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
                 break;
                 }
 
-            //Пытаемся получить параметры всех устройств контроллера.
+            //РџС‹С‚Р°РµРјСЃСЏ РїРѕР»СѓС‡РёС‚СЊ РїР°СЂР°РјРµС‚СЂС‹ РІСЃРµС… СѓСЃС‚СЂРѕР№СЃС‚РІ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
             int CRC = PAC_com->get_PAC_params_CRC();
             if ( CRC >= 0 && CRC != PAC_com->get_saved_CRC() ) 
                 {                
@@ -235,7 +235,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
                 PAC_com->set_saved_CRC( CRC );
                 }
 
-            //Получаем ошибки устройств и объектов.
+            //РџРѕР»СѓС‡Р°РµРј РѕС€РёР±РєРё СѓСЃС‚СЂРѕР№СЃС‚РІ Рё РѕР±СЉРµРєС‚РѕРІ.
             PAC_com->get_PAC_errors();
 
             } //  while ( !g_thread_is_terminated[ PAC_com->get_description_id() ] )           
@@ -245,33 +245,33 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение значения тега на основе его полного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Внутренняя функция библиотеки.
+/// Р’РЅСѓС‚СЂРµРЅРЅСЏСЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag             - полное описание тега.
-/// @param [in] tag_type        - тип значения тега.
-/// @param [in] use_only_tag_id - использовать только номер тега.
+/// @param [in] tag             - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+/// @param [in] tag_type        - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
+/// @param [in] use_only_tag_id - РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ С‚РѕР»СЊРєРѕ РЅРѕРјРµСЂ С‚РµРіР°.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 int get_tag_value( double &res, char* str_res, in_tag_info &tag, TAG_VAL_TYPE tag_type, 
     bool use_only_tag_id = false )
     {
-    // Проверяется, не превышает ли номер описания PAC максимальный (1). Далее
-    // есть ли описание данного PAC (2). Если нет, то тогда он добавляется в 
-    // список контроллеров проекта (3) и создается поток, который
-    // взаимодействует с контроллером (4).
-    // Проверяется есть ли значение tag.tag_id в интерпретаторе Lua (5),
-    // Если есть, тогда возвращается значение тега (6), иначе проверяется 
-    // есть ли переменная tag.tag_name в в интерпретаторе Lua (7). После ее
-    // нахождения добавляется новый тег в в интерпретатор (8), если же она 
-    // не найдена, добавляется новый тег (9), который всегда возвращает 
-    // значение 0.
+    // РџСЂРѕРІРµСЂСЏРµС‚СЃСЏ, РЅРµ РїСЂРµРІС‹С€Р°РµС‚ Р»Рё РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ PAC РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ (1). Р”Р°Р»РµРµ
+    // РµСЃС‚СЊ Р»Рё РѕРїРёСЃР°РЅРёРµ РґР°РЅРЅРѕРіРѕ PAC (2). Р•СЃР»Рё РЅРµС‚, С‚Рѕ С‚РѕРіРґР° РѕРЅ РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РІ 
+    // СЃРїРёСЃРѕРє РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ РїСЂРѕРµРєС‚Р° (3) Рё СЃРѕР·РґР°РµС‚СЃСЏ РїРѕС‚РѕРє, РєРѕС‚РѕСЂС‹Р№
+    // РІР·Р°РёРјРѕРґРµР№СЃС‚РІСѓРµС‚ СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј (4).
+    // РџСЂРѕРІРµСЂСЏРµС‚СЃСЏ РµСЃС‚СЊ Р»Рё Р·РЅР°С‡РµРЅРёРµ tag.tag_id РІ РёРЅС‚РµСЂРїСЂРµС‚Р°С‚РѕСЂРµ Lua (5),
+    // Р•СЃР»Рё РµСЃС‚СЊ, С‚РѕРіРґР° РІРѕР·РІСЂР°С‰Р°РµС‚СЃСЏ Р·РЅР°С‡РµРЅРёРµ С‚РµРіР° (6), РёРЅР°С‡Рµ РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ 
+    // РµСЃС‚СЊ Р»Рё РїРµСЂРµРјРµРЅРЅР°СЏ tag.tag_name РІ РІ РёРЅС‚РµСЂРїСЂРµС‚Р°С‚РѕСЂРµ Lua (7). РџРѕСЃР»Рµ РµРµ
+    // РЅР°С…РѕР¶РґРµРЅРёСЏ РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РЅРѕРІС‹Р№ С‚РµРі РІ РІ РёРЅС‚РµСЂРїСЂРµС‚Р°С‚РѕСЂ (8), РµСЃР»Рё Р¶Рµ РѕРЅР° 
+    // РЅРµ РЅР°Р№РґРµРЅР°, РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РЅРѕРІС‹Р№ С‚РµРі (9), РєРѕС‚РѕСЂС‹Р№ РІСЃРµРіРґР° РІРѕР·РІСЂР°С‰Р°РµС‚ 
+    // Р·РЅР°С‡РµРЅРёРµ 0.
 
     if ( tag.PAC_descr_id > PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER ) //1
         {
         snprintf( bug_log::msg, bug_log::C_MSG_SIZE, 
-            "Ошибка get_tag_value(...) - номер описания PAC %d превышает допустимый %d!",
+            "РћС€РёР±РєР° get_tag_value(...) - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ PAC %d РїСЂРµРІС‹С€Р°РµС‚ РґРѕРїСѓСЃС‚РёРјС‹Р№ %d!",
             tag.PAC_descr_id, PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER );
 
         BUG_LOG.add_msg_once( "Driver", "" );
@@ -291,7 +291,7 @@ int get_tag_value( double &res, char* str_res, in_tag_info &tag, TAG_VAL_TYPE ta
         if ( 0 == current_PAC_cmmctr )
             {
             snprintf( bug_log::msg, bug_log::C_MSG_SIZE, 
-                "get_tag_value(...) - ошибка добавления new_PAC_cmmctr = 0!" );
+                "get_tag_value(...) - РѕС€РёР±РєР° РґРѕР±Р°РІР»РµРЅРёСЏ new_PAC_cmmctr = 0!" );
             BUG_LOG.add_msg_once( "Driver", "" );
             return 1;
             }
@@ -301,10 +301,10 @@ int get_tag_value( double &res, char* str_res, in_tag_info &tag, TAG_VAL_TYPE ta
             current_PAC_cmmctr, 0, 0 );						           //4
         }
 
-    //-Получены ли устройства контроллера.
+    //-РџРѕР»СѓС‡РµРЅС‹ Р»Рё СѓСЃС‚СЂРѕР№СЃС‚РІР° РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
     if ( current_PAC_cmmctr->is_got_PAC_devices() == 0 ) 
         {        
-        return 1; //Не получены устройства PAC.
+        return 1; //РќРµ РїРѕР»СѓС‡РµРЅС‹ СѓСЃС‚СЂРѕР№СЃС‚РІР° PAC.
         }
     bool   is_exist_tag = false;
    
@@ -345,7 +345,7 @@ int get_tag_value( double &res, char* str_res, in_tag_info &tag, TAG_VAL_TYPE ta
         if ( false == is_exist_tag )                                   //9
             {
             snprintf( bug_log::msg, bug_log::C_MSG_SIZE,
-                "Тег \"%s\" не найден!", 
+                "РўРµРі \"%s\" РЅРµ РЅР°Р№РґРµРЅ!", 
                 tag.tag_name );
             BUG_LOG.add_msg_once( current_PAC_cmmctr->get_name(), 
                 current_PAC_cmmctr->get_address() );
@@ -363,16 +363,16 @@ enum SET_TAG_VAL_TYPE
     T_FLOAT,
     };
 //-----------------------------------------------------------------------------
-/// @brief Запись в тег.
+/// @brief Р—Р°РїРёСЃСЊ РІ С‚РµРі.
 ///
-/// Внутренняя функция библиотеки.
+/// Р’РЅСѓС‚СЂРµРЅРЅСЏСЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag_name            - имя тега.
-/// @param [in] PAC_description_id  - номер описания PAC.
-/// @param [in] value               - новое значение тега.
-/// @param [in] tag_type            - тип значения тега.
+/// @param [in] tag_name            - РёРјСЏ С‚РµРіР°.
+/// @param [in] PAC_description_id  - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ PAC.
+/// @param [in] value               - РЅРѕРІРѕРµ Р·РЅР°С‡РµРЅРёРµ С‚РµРіР°.
+/// @param [in] tag_type            - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
 ///
-/// @return 0 - ок.
+/// @return 0 - РѕРє.
 int set_tag( const char *tag_name, UCHAR PAC_description_id, void *value, 
     TAG_VAL_TYPE tag_type )
     {
@@ -458,7 +458,7 @@ EXPORT int __stdcall stop_driver_thread( int prj_id )
     g_PAC_descriptions->remove_PAC( ( u_char ) prj_id );
     g_sync_PAC.Done();
 
-    sprintf( bug_log::msg, "Драйвер для узла базы каналов [ $%X ] выгружен.", 
+    sprintf( bug_log::msg, "Р”СЂР°Р№РІРµСЂ РґР»СЏ СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ [ $%X ] РІС‹РіСЂСѓР¶РµРЅ.", 
         prj_id ); 
     BUG_LOG.add_msg( "Driver", "" );
 
@@ -481,7 +481,7 @@ EXPORT int __stdcall init_driver_thread( int prj_id )
 
     if ( BUG_LOG.init_window_complete() )
         {         
-        sprintf( bug_log::msg, "Драйвер для узла базы каналов [ $%X ] загружен.", 
+        sprintf( bug_log::msg, "Р”СЂР°Р№РІРµСЂ РґР»СЏ СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ [ $%X ] Р·Р°РіСЂСѓР¶РµРЅ.", 
             prj_id ); 
         BUG_LOG.add_msg( "Driver", "" );
         }
@@ -489,13 +489,13 @@ EXPORT int __stdcall init_driver_thread( int prj_id )
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение значения тега на основе его полного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT double __stdcall get_value( in_tag_info &tag )
     {
     double value = 0;
@@ -504,17 +504,17 @@ EXPORT double __stdcall get_value( in_tag_info &tag )
     return value;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение значения тега на основе его частичного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ С‡Р°СЃС‚РёС‡РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in]  tag_id - номер тега.
-/// @param [in]  PAC_description_id - номер описания контроллера 
-/// (узла базы каналов).
-/// @param [out] result - признак удачной записи значения тега:
-/// 1 - неудачно, 0 - ок.
+/// @param [in]  tag_id - РЅРѕРјРµСЂ С‚РµРіР°.
+/// @param [in]  PAC_description_id - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ РєРѕРЅС‚СЂРѕР»Р»РµСЂР° 
+/// (СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ).
+/// @param [out] result - РїСЂРёР·РЅР°Рє СѓРґР°С‡РЅРѕР№ Р·Р°РїРёСЃРё Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°:
+/// 1 - РЅРµСѓРґР°С‡РЅРѕ, 0 - РѕРє.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT double __stdcall get_value2( UINT tag_id, UCHAR PAC_description_id,
     UCHAR &result )
     {
@@ -534,13 +534,13 @@ EXPORT double __stdcall get_value2( UINT tag_id, UCHAR PAC_description_id,
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение строкового значения тега на основе его полного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ СЃС‚СЂРѕРєРѕРІРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT char* __stdcall get_str_value( in_tag_info &tag )
     {
     double tmp;
@@ -552,17 +552,17 @@ EXPORT char* __stdcall get_str_value( in_tag_info &tag )
     return str_value[ tag.PAC_descr_id ];
     }
 //-----------------------------------------------------------------------------
-/// @brief Получение строкового значения тега на основе его частичного описания.
+/// @brief РџРѕР»СѓС‡РµРЅРёРµ СЃС‚СЂРѕРєРѕРІРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ С‡Р°СЃС‚РёС‡РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in]  tag_id - номер тега.
-/// @param [in]  PAC_description_id - номер описания контроллера 
-/// (узла базы каналов).
-/// @param [out] result - признак удачной записи значения тега:
-/// 1 - неудачно, 0 - ок.
+/// @param [in]  tag_id - РЅРѕРјРµСЂ С‚РµРіР°.
+/// @param [in]  PAC_description_id - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ РєРѕРЅС‚СЂРѕР»Р»РµСЂР° 
+/// (СѓР·Р»Р° Р±Р°Р·С‹ РєР°РЅР°Р»РѕРІ).
+/// @param [out] result - РїСЂРёР·РЅР°Рє СѓРґР°С‡РЅРѕР№ Р·Р°РїРёСЃРё Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°:
+/// 1 - РЅРµСѓРґР°С‡РЅРѕ, 0 - РѕРє.
 ///
-/// @return Значение тега.
+/// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT char* __stdcall get_str_value2( UINT tag_id, UCHAR PAC_description_id,
     UCHAR &result )
     {
@@ -585,28 +585,28 @@ EXPORT char* __stdcall get_str_value2( UINT tag_id, UCHAR PAC_description_id,
     return 0;
     }
 //-----------------------------------------------------------------------------
-/// @brief Запись в тег на основе его полного описания.
+/// @brief Р—Р°РїРёСЃСЊ РІ С‚РµРі РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
-/// @param [in] value - записываемое в тег значение.
-/// @param [in] type - тип значения тега.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+/// @param [in] value - Р·Р°РїРёСЃС‹РІР°РµРјРѕРµ РІ С‚РµРі Р·РЅР°С‡РµРЅРёРµ.
+/// @param [in] type - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
 ///
-/// @return Новое значение тега.
+/// @return РќРѕРІРѕРµ Р·РЅР°С‡РµРЅРёРµ С‚РµРіР°.
 EXPORT int __stdcall set_value( in_tag_info &tag, double value, TAG_VAL_TYPE type )
     {
     return set_tag( tag.tag_name, tag.PAC_descr_id, &value, T_NUMBER );    
     }
 //-----------------------------------------------------------------------------
-/// @brief Запись в строковый тег на основе его полного описания.
+/// @brief Р—Р°РїРёСЃСЊ РІ СЃС‚СЂРѕРєРѕРІС‹Р№ С‚РµРі РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
 ///
-/// Экспортируемая функция библиотеки.
+/// Р­РєСЃРїРѕСЂС‚РёСЂСѓРµРјР°СЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
 ///
-/// @param [in] tag - полное описание тега.
-/// @param [in] str_value - записываемое в тег значение.
+/// @param [in] tag - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+/// @param [in] str_value - Р·Р°РїРёСЃС‹РІР°РµРјРѕРµ РІ С‚РµРі Р·РЅР°С‡РµРЅРёРµ.
 ///
-/// @return Признак успешной записи: 0 - ок, 1 - ошибка.
+/// @return РџСЂРёР·РЅР°Рє СѓСЃРїРµС€РЅРѕР№ Р·Р°РїРёСЃРё: 0 - РѕРє, 1 - РѕС€РёР±РєР°.
 EXPORT int __stdcall set_str_value( in_tag_info &tag, char *str_value )
     {
     return set_tag( tag.tag_name, tag.PAC_descr_id, str_value, T_STRING );
@@ -614,7 +614,7 @@ EXPORT int __stdcall set_str_value( in_tag_info &tag, char *str_value )
 //-----------------------------------------------------------------------------
 int final()
     {
-    //-Завершение всех потоков, работающих с контроллерами.
+    //-Р—Р°РІРµСЂС€РµРЅРёРµ РІСЃРµС… РїРѕС‚РѕРєРѕРІ, СЂР°Р±РѕС‚Р°СЋС‰РёС… СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°РјРё.
     memset( g_thread_is_terminated, 1, sizeof( g_thread_is_terminated ) );
     Sleep( 1 );
 	    

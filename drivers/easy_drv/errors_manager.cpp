@@ -1,10 +1,10 @@
-#include "stdafx.h"
+п»ї#include "stdafx.h"
 //-----------------------------------------------------------------------------
 alarm_manager::alarm_manager()
     {
     for ( int i = 0; i < MAX_PROJECTS_CNT; i++ )
         {
-        ///< Экземпляр Lua для работы с ошибками.)
+        ///< Р­РєР·РµРјРїР»СЏСЂ Lua РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РѕС€РёР±РєР°РјРё.)
         lua_states[ i ] = lua_open();  /* create state */
         if ( lua_states[ i ] == NULL )
             {
@@ -61,17 +61,17 @@ int alarm_manager::add_no_PAC_connection_error( const char *PAC_name,
 
         convert_windows1251_to_utf8(PAC_name_utf8, PAC_name);
         sprintf(str + strlen(str), "%s%s%s%s%s\n",
-            u8"description = \"Нет связи с контроллером проекта '", PAC_name_utf8,
+            u8"description = \"РќРµС‚ СЃРІСЏР·Рё СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј РїСЂРѕРµРєС‚Р° '", PAC_name_utf8,
             "' (", PAC_IP_address, ")!\",");
-        sprintf(str + strlen(str), "%s\n", u8"group       = 'Авария',");
+        sprintf(str + strlen(str), "%s\n", u8"group       = 'РђРІР°СЂРёСЏ',");
         }
     else
         {
         sprintf(str + strlen(str), "%s%s%s%s%s\n",
-            "description = \"Нет связи с контроллером проекта '", PAC_name,
+            "description = \"РќРµС‚ СЃРІСЏР·Рё СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј РїСЂРѕРµРєС‚Р° '", PAC_name,
             "' (", PAC_IP_address, ")!\",");
 
-        sprintf(str + strlen(str), "%s\n", "group       = 'Авария',");
+        sprintf(str + strlen(str), "%s\n", "group       = 'РђРІР°СЂРёСЏ',");
         }
 
     sprintf( str + strlen( str ), "%s\n", "type        = AT_SPECIAL," );   
@@ -197,7 +197,7 @@ int alarm_manager::get_alarms( unsigned char project_description_id,
         lua_remove( lua_state, -1 );
         }
 
-    //Проверка на равенство уже полученных ошибок.
+    //РџСЂРѕРІРµСЂРєР° РЅР° СЂР°РІРµРЅСЃС‚РІРѕ СѓР¶Рµ РїРѕР»СѓС‡РµРЅРЅС‹С… РѕС€РёР±РѕРє.
     if ( g_alarms[ project_description_id ] != 0 )
         {
         if ( g_alarms_id[ project_description_id ] == id )
@@ -283,7 +283,7 @@ int alarm_manager::add_PAC_errors( const char *LUA_str,
     gc_counter[ project_description_id ]++;
     if ( gc_counter[ project_description_id ] > AM_GARBAGE_CYCLE )
         {
-        // Полная уборка мусора каждые n итераций.
+        // РџРѕР»РЅР°СЏ СѓР±РѕСЂРєР° РјСѓСЃРѕСЂР° РєР°Р¶РґС‹Рµ n РёС‚РµСЂР°С†РёР№.
         lua_gc( lua_state, LUA_GCCOLLECT, 0 ); 
         gc_counter[ project_description_id ] = 0;
         }

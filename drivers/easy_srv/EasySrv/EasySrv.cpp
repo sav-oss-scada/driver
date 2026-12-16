@@ -1,4 +1,4 @@
-/****************************** Module Header ******************************\
+п»ї/****************************** Module Header ******************************\
 * Module Name:  SampleService.cpp
 * Project:      CppWindowsService
 * Copyright (c) Microsoft Corporation.
@@ -35,11 +35,11 @@
 
 extern PAC_cmmctr_group *g_PAC_descriptions;
 
-extern alarm_manager *g_alarm_manager; ///< Работа с ошибками контроллеров.
+extern alarm_manager *g_alarm_manager; ///< Р Р°Р±РѕС‚Р° СЃ РѕС€РёР±РєР°РјРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
 
 const wchar_t *EasySrv::server_pipe_name = TEXT( "\\\\.\\pipe\\EasySrvPipe" );
 
-#pragma chMSG( Добавить проверки на переполнение буфера )
+#pragma chMSG( Р”РѕР±Р°РІРёС‚СЊ РїСЂРѕРІРµСЂРєРё РЅР° РїРµСЂРµРїРѕР»РЅРµРЅРёРµ Р±СѓС„РµСЂР° )
 char EasySrv::request_buff[ EasySrv::BUFSIZE_PIPE ];
 char EasySrv::reply_buff[ EasySrv::BUFSIZE_PIPE ];
 
@@ -50,20 +50,20 @@ BOOL EasySrv::m_fStopping = FALSE;
 HANDLE EasySrv::server_pipe;
 HANDLE EasySrv::server_cmmctr_stopped_event;
 
-//-Данные для потоков, работающие с контроллерами.
+//-Р”Р°РЅРЅС‹Рµ РґР»СЏ РїРѕС‚РѕРєРѕРІ, СЂР°Р±РѕС‚Р°СЋС‰РёРµ СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°РјРё.
 bool   g_thread_is_terminated[ MAX_PROJECTS_CNT ]       = { 0 };
 HANDLE g_commctr_threads_array[ MAX_PROJECTS_CNT + 1 ]  = { 0 };
 int    g_chbase_nodes_cont_count                        = 0;
 
-/// @brief Синхронизатор доступа к PAC-ам.
+/// @brief РЎРёРЅС…СЂРѕРЅРёР·Р°С‚РѕСЂ РґРѕСЃС‚СѓРїР° Рє PAC-Р°Рј.
 CSWMRG g_sync_PAC;
 
-/// @brief Количество потоков обмена с PAC.
+/// @brief РљРѕР»РёС‡РµСЃС‚РІРѕ РїРѕС‚РѕРєРѕРІ РѕР±РјРµРЅР° СЃ PAC.
 int g_commctr_threads_count = 0;
 
-PAC_cmmctr_group *g_PAC_descriptions = 0;		///< Контроллеры сервера.
+PAC_cmmctr_group *g_PAC_descriptions = 0;		///< РљРѕРЅС‚СЂРѕР»Р»РµСЂС‹ СЃРµСЂРІРµСЂР°.
 
-///< Работа с ошибками контроллеров.
+///< Р Р°Р±РѕС‚Р° СЃ РѕС€РёР±РєР°РјРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
 extern PAC_cmmctr_group *g_PAC_descriptions;  
 extern alarm  g_alarms[ MAX_PROJECTS_CNT ][ MAX_ALARMS_CNT ];
 
@@ -74,7 +74,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
     PAC_cmmctr *PAC_com = ( PAC_cmmctr* ) lpParameter;
     int res;
 
-    // 1 - интервал опроса контроллера.
+    // 1 - РёРЅС‚РµСЂРІР°Р» РѕРїСЂРѕСЃР° РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
     int sleep_time = 210;                            
     if ( PAC_com->get_cmmctr()->get_timeout() > 2000 )
         {
@@ -85,30 +85,30 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
         sleep_time *= 3;
         }
     bug_log::msg.Format( 
-        _T( "Поток работы с описанием PAC [ $%X ] запущен. Интервал опроса - %d мсек." ),
+        _T( "РџРѕС‚РѕРє СЂР°Р±РѕС‚С‹ СЃ РѕРїРёСЃР°РЅРёРµРј PAC [ $%X ] Р·Р°РїСѓС‰РµРЅ. РРЅС‚РµСЂРІР°Р» РѕРїСЂРѕСЃР° - %d РјСЃРµРє." ),
         PAC_com->get_description_id(), sleep_time );
     BUG_LOG.add_msg( PAC_com->get_name(), PAC_com->get_address() );
 
     while ( !g_thread_is_terminated[ PAC_com->get_description_id() ] )
         {        
-        res = PAC_com->get_PAC_info();//Получение информации от PAC.
+        res = PAC_com->get_PAC_info();//РџРѕР»СѓС‡РµРЅРёРµ РёРЅС„РѕСЂРјР°С†РёРё РѕС‚ PAC.
         if ( res <= 0 )
             {
             Sleep( 2 * sleep_time );
             continue;
             }
 
-        //Состояния устройств будут доступны после того, как мы получим 
-        //всю необходимую информацию от контроллера.
+        //РЎРѕСЃС‚РѕСЏРЅРёСЏ СѓСЃС‚СЂРѕР№СЃС‚РІ Р±СѓРґСѓС‚ РґРѕСЃС‚СѓРїРЅС‹ РїРѕСЃР»Рµ С‚РѕРіРѕ, РєР°Рє РјС‹ РїРѕР»СѓС‡РёРј 
+        //РІСЃСЋ РЅРµРѕР±С…РѕРґРёРјСѓСЋ РёРЅС„РѕСЂРјР°С†РёСЋ РѕС‚ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
         bug_log::msg.Format( 
-            _T( "Устройства PAC изменились." ) );
+            _T( "РЈСЃС‚СЂРѕР№СЃС‚РІР° PAC РёР·РјРµРЅРёР»РёСЃСЊ." ) );
         BUG_LOG.add_msg( PAC_com->get_name(), PAC_com->get_address() );
 
         PAC_com->get_dev_synch_access()->WaitToWrite();
-        PAC_com->clear_tags(); // Очищаем все теги проекта.
+        PAC_com->clear_tags(); // РћС‡РёС‰Р°РµРј РІСЃРµ С‚РµРіРё РїСЂРѕРµРєС‚Р°.
         PAC_com->get_dev_synch_access()->Done();
 
-        //Пытаемся получить все устройства контроллера.
+        //РџС‹С‚Р°РµРјСЃСЏ РїРѕР»СѓС‡РёС‚СЊ РІСЃРµ СѓСЃС‚СЂРѕР№СЃС‚РІР° РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
         while ( !g_thread_is_terminated[ PAC_com->get_description_id() ] )   
             {            
             PAC_com->get_dev_synch_access()->WaitToWrite();
@@ -118,7 +118,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
             if ( PAC_cmmctr::LOAD_OK == res )
                 {
                 bug_log::msg.Format( 
-                    _T( "Получены устройства PAC." ) );
+                    _T( "РџРѕР»СѓС‡РµРЅС‹ СѓСЃС‚СЂРѕР№СЃС‚РІР° PAC." ) );
                 BUG_LOG.add_msg( PAC_com->get_name(), PAC_com->get_address() );                
                 break;
                 }  
@@ -126,7 +126,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
             Sleep( 4 * sleep_time );
             }
 
-        //Пытаемся получить состояния всех устройств контроллера.
+        //РџС‹С‚Р°РµРјСЃСЏ РїРѕР»СѓС‡РёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёСЏ РІСЃРµС… СѓСЃС‚СЂРѕР№СЃС‚РІ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
         while ( !g_thread_is_terminated[ PAC_com->get_description_id() ] )   
             {            
             PAC_com->get_dev_synch_access()->WaitToWrite();
@@ -138,7 +138,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
                 break;
                 }
 
-            ////Пытаемся получить параметры всех устройств контроллера.
+            ////РџС‹С‚Р°РµРјСЃСЏ РїРѕР»СѓС‡РёС‚СЊ РїР°СЂР°РјРµС‚СЂС‹ РІСЃРµС… СѓСЃС‚СЂРѕР№СЃС‚РІ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
             //int CRC = PAC_com->get_PAC_params_CRC();
             //if ( CRC >= 0 && CRC != PAC_com->get_saved_CRC() ) 
             //    {                
@@ -146,7 +146,7 @@ uintptr_t WINAPI PAC_communication_thread( LPVOID lpParameter )
             //    PAC_com->set_saved_CRC( CRC );
             //    }
 
-            //Получаем ошибки устройств и объектов.
+            //РџРѕР»СѓС‡Р°РµРј РѕС€РёР±РєРё СѓСЃС‚СЂРѕР№СЃС‚РІ Рё РѕР±СЉРµРєС‚РѕРІ.
             PAC_com->get_dev_synch_access()->WaitToWrite();
             PAC_com->get_PAC_errors();
             PAC_com->get_dev_synch_access()->Done();
@@ -174,7 +174,7 @@ uintptr_t WINAPI PAC_control_thread( LPVOID lpParameter )
             break;
             }
 
-        //-Проверяем состояния контроллеров.
+        //-РџСЂРѕРІРµСЂСЏРµРј СЃРѕСЃС‚РѕСЏРЅРёСЏ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
         for ( unsigned int i = 0; i < PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER; i++ )
             {   
             PAC_cmmctr *PAC = g_PAC_descriptions->get_PAC( i );
@@ -271,10 +271,10 @@ void EasySrv::OnStart(DWORD dwArgc, LPWSTR *lpszArgv)
     WriteEventLogEntry(L"CppWindowsService in OnStart", 
         EVENTLOG_INFORMATION_TYPE);
 
-    g_PAC_descriptions = new PAC_cmmctr_group(); //Контроллеры сервера.
-    g_alarm_manager = new alarm_manager();       //Работа с ошибками контроллеров.
+    g_PAC_descriptions = new PAC_cmmctr_group(); //РљРѕРЅС‚СЂРѕР»Р»РµСЂС‹ СЃРµСЂРІРµСЂР°.
+    g_alarm_manager = new alarm_manager();       //Р Р°Р±РѕС‚Р° СЃ РѕС€РёР±РєР°РјРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
 
-    //Запускаем поток для работы с запросами от сервера.
+    //Р—Р°РїСѓСЃРєР°РµРј РїРѕС‚РѕРє РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ Р·Р°РїСЂРѕСЃР°РјРё РѕС‚ СЃРµСЂРІРµСЂР°.
     SECURITY_ATTRIBUTES g_sa = {0};
     g_sa.nLength = sizeof(g_sa);
     HGLOBAL g_hsa = GlobalAlloc (GHND,SECURITY_DESCRIPTOR_MIN_LENGTH);
@@ -302,9 +302,9 @@ void EasySrv::OnStart(DWORD dwArgc, LPWSTR *lpszArgv)
         throw GetLastError();        
         }
 
-    //Создаем поток, который будет следить, есть ли связь с 
-    // контроллерами. В случае ее пропадания\появления 
-    // устанавливать\сбрасывать соответствующую ошибку.
+    //РЎРѕР·РґР°РµРј РїРѕС‚РѕРє, РєРѕС‚РѕСЂС‹Р№ Р±СѓРґРµС‚ СЃР»РµРґРёС‚СЊ, РµСЃС‚СЊ Р»Рё СЃРІСЏР·СЊ СЃ 
+    // РєРѕРЅС‚СЂРѕР»Р»РµСЂР°РјРё. Р’ СЃР»СѓС‡Р°Рµ РµРµ РїСЂРѕРїР°РґР°РЅРёСЏ\РїРѕСЏРІР»РµРЅРёСЏ 
+    // СѓСЃС‚Р°РЅР°РІР»РёРІР°С‚СЊ\СЃР±СЂР°СЃС‹РІР°С‚СЊ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰СѓСЋ РѕС€РёР±РєСѓ.
     g_commctr_threads_array[ 0 ] = 
         chBEGINTHREADEX( 0, 0, PAC_control_thread, 0, 0, 0 ); 
 
@@ -315,7 +315,7 @@ void EasySrv::OnStart(DWORD dwArgc, LPWSTR *lpszArgv)
 
     chBEGINTHREADEX( 0, 0, &EasySrv::server_communication_thread, 
         0, 0, 0 );	
-    BUG_LOG.add_msg(  _T( "System" ),  _T( "" ), _T( "Сервис запущен." ) );
+    BUG_LOG.add_msg(  _T( "System" ),  _T( "" ), _T( "РЎРµСЂРІРёСЃ Р·Р°РїСѓС‰РµРЅ." ) );
     }
 //-----------------------------------------------------------------------------
 uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
@@ -349,7 +349,7 @@ uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
         {
         switch ( state )
             {            
-            case WAITING_SERVER: //Ожидание подключения сервера.
+            case WAITING_SERVER: //РћР¶РёРґР°РЅРёРµ РїРѕРґРєР»СЋС‡РµРЅРёСЏ СЃРµСЂРІРµСЂР°.
 
                 ConnectNamedPipe( server_pipe, &overlap);
                 res = GetLastError();
@@ -360,7 +360,7 @@ uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
                         SecureZeroMemory(&overlap, sizeof(overlap));                
                         overlap.hEvent = event;
 
-                        //Сервер подключился, работаем с запросами сервера.
+                        //РЎРµСЂРІРµСЂ РїРѕРґРєР»СЋС‡РёР»СЃСЏ, СЂР°Р±РѕС‚Р°РµРј СЃ Р·Р°РїСЂРѕСЃР°РјРё СЃРµСЂРІРµСЂР°.
                         state = READING;
                         break;
 
@@ -374,7 +374,7 @@ uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
                     }
                 break;
 
-            case READING: //Чтение запроса от сервера.
+            case READING: //Р§С‚РµРЅРёРµ Р·Р°РїСЂРѕСЃР° РѕС‚ СЃРµСЂРІРµСЂР°.
                 fSuccess = ReadFile( 
                     server_pipe,                // handle to pipe 
                     request_buff,               // buffer to receive data 
@@ -382,7 +382,7 @@ uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
                     &cbBytesRead,               // number of bytes read 
                     &overlap);                  // not overlapped I/O 
 
-                //Успешно считали данные.
+                //РЈСЃРїРµС€РЅРѕ СЃС‡РёС‚Р°Р»Рё РґР°РЅРЅС‹Рµ.
                 if (fSuccess && cbBytesRead != 0)
                     {   
                     SecureZeroMemory(&overlap, sizeof(overlap));                
@@ -393,7 +393,7 @@ uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
                     }
 
                 res = GetLastError();
-                //Операция еще не завершена.
+                //РћРїРµСЂР°С†РёСЏ РµС‰Рµ РЅРµ Р·Р°РІРµСЂС€РµРЅР°.
                 if (!fSuccess && res == ERROR_IO_PENDING)
                     {   
                     state = READING_WAITING;
@@ -585,7 +585,7 @@ uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
 //                printf( "%u\n", ElapsedMicroseconds.QuadPart );
 //#endif // DEBUG
 
-                //Успешно записали данные.
+                //РЈСЃРїРµС€РЅРѕ Р·Р°РїРёСЃР°Р»Рё РґР°РЅРЅС‹Рµ.
                 if ( fSuccess && cbWritten != 0 )
                     {   
                     state = READING;
@@ -594,7 +594,7 @@ uintptr_t WINAPI EasySrv::server_communication_thread( LPVOID lpParameter )
 
                 res = GetLastError();
 
-                //Операция еще не завершена.
+                //РћРїРµСЂР°С†РёСЏ РµС‰Рµ РЅРµ Р·Р°РІРµСЂС€РµРЅР°.
                 if ( !fSuccess && res == ERROR_IO_PENDING )
                     {   
                     state = READING;                    
@@ -633,16 +633,16 @@ void* EasySrv::get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type,
                              GET_TAG_RES &res_get_tag,
                              bool use_only_tag_id )
     {
-    // Проверяется, не превышает ли номер описания PAC максимальный (1). Далее
-    // есть ли описание данного PAC (2). Если нет, то тогда он добавляется в 
-    // список контроллеров проекта (3) и создается поток, который
-    // взаимодействует с контроллером (4).
-    // Проверяется есть ли значение tag.tag_id в интерпретаторе Lua (5),
-    // Если есть, тогда возвращается значение тега (6), иначе проверяется 
-    // есть ли переменная tag.tag_name в в интерпретаторе Lua (7). После ее
-    // нахождения добавляется новый тег в в интерпретатор (8), если же она 
-    // не найдена, добавляется новый тег (9), который всегда возвращает 
-    // значение 0.
+    // РџСЂРѕРІРµСЂСЏРµС‚СЃСЏ, РЅРµ РїСЂРµРІС‹С€Р°РµС‚ Р»Рё РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ PAC РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ (1). Р”Р°Р»РµРµ
+    // РµСЃС‚СЊ Р»Рё РѕРїРёСЃР°РЅРёРµ РґР°РЅРЅРѕРіРѕ PAC (2). Р•СЃР»Рё РЅРµС‚, С‚Рѕ С‚РѕРіРґР° РѕРЅ РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РІ 
+    // СЃРїРёСЃРѕРє РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ РїСЂРѕРµРєС‚Р° (3) Рё СЃРѕР·РґР°РµС‚СЃСЏ РїРѕС‚РѕРє, РєРѕС‚РѕСЂС‹Р№
+    // РІР·Р°РёРјРѕРґРµР№СЃС‚РІСѓРµС‚ СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј (4).
+    // РџСЂРѕРІРµСЂСЏРµС‚СЃСЏ РµСЃС‚СЊ Р»Рё Р·РЅР°С‡РµРЅРёРµ tag.tag_id РІ РёРЅС‚РµСЂРїСЂРµС‚Р°С‚РѕСЂРµ Lua (5),
+    // Р•СЃР»Рё РµСЃС‚СЊ, С‚РѕРіРґР° РІРѕР·РІСЂР°С‰Р°РµС‚СЃСЏ Р·РЅР°С‡РµРЅРёРµ С‚РµРіР° (6), РёРЅР°С‡Рµ РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ 
+    // РµСЃС‚СЊ Р»Рё РїРµСЂРµРјРµРЅРЅР°СЏ tag.tag_name РІ РІ РёРЅС‚РµСЂРїСЂРµС‚Р°С‚РѕСЂРµ Lua (7). РџРѕСЃР»Рµ РµРµ
+    // РЅР°С…РѕР¶РґРµРЅРёСЏ РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РЅРѕРІС‹Р№ С‚РµРі РІ РІ РёРЅС‚РµСЂРїСЂРµС‚Р°С‚РѕСЂ (8), РµСЃР»Рё Р¶Рµ РѕРЅР° 
+    // РЅРµ РЅР°Р№РґРµРЅР°, РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РЅРѕРІС‹Р№ С‚РµРі (9), РєРѕС‚РѕСЂС‹Р№ РІСЃРµРіРґР° РІРѕР·РІСЂР°С‰Р°РµС‚ 
+    // Р·РЅР°С‡РµРЅРёРµ 0.
     void* res = 0;
 
     tag_val          = 0;
@@ -662,8 +662,8 @@ void* EasySrv::get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type,
     if ( tag.PAC_descr_id > PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER )       //1
         {
         bug_log::msg.Format( 
-            L"Ошибка get_tag_value(...) - номер описания PAC %d превышает "
-            L"допустимый %d!",
+            L"РћС€РёР±РєР° get_tag_value(...) - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ PAC %d РїСЂРµРІС‹С€Р°РµС‚ "
+            L"РґРѕРїСѓСЃС‚РёРјС‹Р№ %d!",
             tag.PAC_descr_id, PAC_cmmctr_group::MAX_PAC_DESCR_NUMBER );
         BUG_LOG.add_msg_once( "Driver", "" );
 
@@ -689,7 +689,7 @@ void* EasySrv::get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type,
         if ( 0 == current_PAC_cmmctr )
             {
             bug_log::msg.Format( 
-                _T( "get_tag_value(...) - ошибка добавления new_PAC_cmmctr = 0!" ) );
+                _T( "get_tag_value(...) - РѕС€РёР±РєР° РґРѕР±Р°РІР»РµРЅРёСЏ new_PAC_cmmctr = 0!" ) );
             BUG_LOG.add_msg_once( "Driver", "" );
 
             res_get_tag = GET_TAG_RES::GT_ERR;
@@ -701,11 +701,11 @@ void* EasySrv::get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type,
             current_PAC_cmmctr, 0, 0 );						               //4
         }
 
-    //-Получены ли устройства контроллера.
+    //-РџРѕР»СѓС‡РµРЅС‹ Р»Рё СѓСЃС‚СЂРѕР№СЃС‚РІР° РєРѕРЅС‚СЂРѕР»Р»РµСЂР°.
     if ( current_PAC_cmmctr->is_got_PAC_devices() == 0 ) 
         {        
         res_get_tag = GET_TAG_RES::GT_OK;
-        return res; //Не получены устройства PAC.
+        return res; //РќРµ РїРѕР»СѓС‡РµРЅС‹ СѓСЃС‚СЂРѕР№СЃС‚РІР° PAC.
         }
         
     bool is_exist_tag = false;
@@ -759,7 +759,7 @@ void* EasySrv::get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type,
             wchar_t tmp[ 50 ];
             mbstowcs( tmp, tag.tag_name, sizeof( tmp ) );
 
-            bug_log::msg.Format( _T( "Тег \"%s\" не найден!" ), tmp );
+            bug_log::msg.Format( _T( "РўРµРі \"%s\" РЅРµ РЅР°Р№РґРµРЅ!" ), tmp );
             BUG_LOG.add_msg_once( current_PAC_cmmctr->get_name(), 
                 current_PAC_cmmctr->get_address() );
 
@@ -866,7 +866,7 @@ void EasySrv::OnStop()
         throw GetLastError();
         }
 
-    //-Завершение всех потоков, работающих с контроллерами.
+    //-Р—Р°РІРµСЂС€РµРЅРёРµ РІСЃРµС… РїРѕС‚РѕРєРѕРІ, СЂР°Р±РѕС‚Р°СЋС‰РёС… СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°РјРё.
     memset( g_thread_is_terminated, 1, sizeof( g_thread_is_terminated ) );
     Sleep( 1 );
 

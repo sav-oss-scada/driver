@@ -68,7 +68,7 @@ function get_alarms( PAC_id, err_id )
             for idx, a in ipairs( alarms[ PAC_id ] ) do 
                G_ALARM_MANAGER():set_alarm( PAC_id, idx - 1,
                                     a.type or AT_SPECIAL, 
-                                    a.description or "неизвестная ошибка", 
+                                    a.description or "РЅРµРёР·РІРµСЃС‚РЅР°СЏ РѕС€РёР±РєР°", 
                                     a.group or "?",
                                     a.enable or 0,
                                     a.suppress or false, 

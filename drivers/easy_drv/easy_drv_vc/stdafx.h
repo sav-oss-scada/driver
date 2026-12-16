@@ -1,13 +1,13 @@
-/// @file stdafx.h
+п»ї/// @file stdafx.h
 /// @brief  Include file for standard system include files,
 /// or project specific include files that are used frequently, but
 /// are changed infrequently. For using precompiled headers.
 /// 
-/// @author  Иванюк Дмитрий Сергеевич.
+/// @author  РРІР°РЅСЋРє Р”РјРёС‚СЂРёР№ РЎРµСЂРіРµРµРІРёС‡.
 ///
-/// @par Описание директив препроцессора:
+/// @par РћРїРёСЃР°РЅРёРµ РґРёСЂРµРєС‚РёРІ РїСЂРµРїСЂРѕС†РµСЃСЃРѕСЂР°:
 /// 
-/// @par Текущая версия:
+/// @par РўРµРєСѓС‰Р°СЏ РІРµСЂСЃРёСЏ:
 /// @$Rev$.\n
 /// @$Author$.\n
 /// @$Date::                     $.

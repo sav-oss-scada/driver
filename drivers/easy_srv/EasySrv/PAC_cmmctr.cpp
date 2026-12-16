@@ -1,4 +1,4 @@
-#if _MSC_VER == 1700
+п»ї#if _MSC_VER == 1700
 #define snprintf _snprintf
 #endif // _MSC_VER
 
@@ -24,16 +24,16 @@ extern "C" {
 int tcp_cmmctr::instancesCount = 0;
 int tcp_cmmctr::isInitialized = 0;
 
-//История версий:
-//    1 - базовая версия.
-//    2 - добавлен механизм сохранения параметров и их автоматического
-//    восстановления после сбоя (замены PAC).
+//РСЃС‚РѕСЂРёСЏ РІРµСЂСЃРёР№:
+//    1 - Р±Р°Р·РѕРІР°СЏ РІРµСЂСЃРёСЏ.
+//    2 - РґРѕР±Р°РІР»РµРЅ РјРµС…Р°РЅРёР·Рј СЃРѕС…СЂР°РЅРµРЅРёСЏ РїР°СЂР°РјРµС‚СЂРѕРІ Рё РёС… Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ
+//    РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ РїРѕСЃР»Рµ СЃР±РѕСЏ (Р·Р°РјРµРЅС‹ PAC).
 
 u_int_2 G_CURRENT_PROTOCOL_VERSION    = 102;
 
 int abstract_cmmctr::count = 0;
 
-extern alarm_manager *g_alarm_manager; ///< Работа с ошибками контроллеров.
+extern alarm_manager *g_alarm_manager; ///< Р Р°Р±РѕС‚Р° СЃ РѕС€РёР±РєР°РјРё РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРІ.
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 PAC_cmmctr::PAC_cmmctr( const char* PAC_address, char *PAC_name, 
@@ -75,11 +75,11 @@ PAC_cmmctr::PAC_cmmctr( const char* PAC_address, char *PAC_name,
         "	val =  val or 0\n"
         "\n"
         "	if DEB then print( '\"'..str..'\"' ) end\n"
-        "	str = string.gsub( str, '%s*%-%-.*', '' ) --Удаляем комментарий.\n"
-        "	str = string.gsub( str, '%s*', '' )		  --Удаляем пробелы.\n"
+        "	str = string.gsub( str, '%s*%-%-.*', '' ) --РЈРґР°Р»СЏРµРј РєРѕРјРјРµРЅС‚Р°СЂРёР№.\n"
+        "	str = string.gsub( str, '%s*', '' )		  --РЈРґР°Р»СЏРµРј РїСЂРѕР±РµР»С‹.\n"
         "	if DEB then print( '\"'..str..'\"' ) end\n"
         "\n"
-        "	--Выделяем объект, свойство и номер.\n"
+        "	--Р’С‹РґРµР»СЏРµРј РѕР±СЉРµРєС‚, СЃРІРѕР№СЃС‚РІРѕ Рё РЅРѕРјРµСЂ.\n"
         "	local obj_name, prop, n = string.match( str,\n"
         "		'(.*)%.([%a_]+)%[*(%d*)%]*$' );	 \n"
         "	obj_name = obj_name or ''\n"
@@ -109,7 +109,7 @@ PAC_cmmctr::PAC_cmmctr( const char* PAC_address, char *PAC_name,
     exec_Lua_str( Lua_F, "PAC_cmmctr(...)" );
 
     cmmctr = new tcp_cmmctr( PAC_name, 
-        this->PAC_address.c_str() + 2, /*Пропускаем IP в адресе - IP10.0.1.23*/
+        this->PAC_address.c_str() + 2, /*РџСЂРѕРїСѓСЃРєР°РµРј IP РІ Р°РґСЂРµСЃРµ - IP10.0.1.23*/
         port, timeout );
 
     clear_tags();
@@ -139,7 +139,7 @@ int PAC_cmmctr::get_int_param_from_Lua( const char *param_name,
     if ( lua_isnil( PAC_Lua_state, -1 ) )
         {
         bug_log::msg.Format( 
-            _T( "Ошибка вызова (%s) - переменная \"%s\" не найдена в Lua!" ), 
+            _T( "РћС€РёР±РєР° РІС‹Р·РѕРІР° (%s) - РїРµСЂРµРјРµРЅРЅР°СЏ \"%s\" РЅРµ РЅР°Р№РґРµРЅР° РІ Lua!" ), 
             c_function_name, param_name);
         BUG_LOG.add_msg_once( PAC_name.c_str(), PAC_address.c_str() );
         }
@@ -178,7 +178,7 @@ const char* PAC_cmmctr::get_str_param_from_Lua( const char *param_name,
     if ( lua_isnil( PAC_Lua_state, -1 ) )
         {
         //snprintf( bug_log::msg, bug_log::C_MSG_SIZE, 
-        //    "Ошибка вызова (%s) - переменная \"%s\" не найдена в Lua!", 
+        //    "РћС€РёР±РєР° РІС‹Р·РѕРІР° (%s) - РїРµСЂРµРјРµРЅРЅР°СЏ \"%s\" РЅРµ РЅР°Р№РґРµРЅР° РІ Lua!", 
         //    c_function_name, param_name );
         //BUG_LOG.add_msg_once( PAC_name.c_str(), PAC_address.c_str() ); 
         }
@@ -197,7 +197,7 @@ int PAC_cmmctr::get_PAC_info()
     
     const int cmd_length = 1;
     int res = cmmctr->send_2_PAC( PAC_CMMCTR_SERVICE_ID, buff, cmd_length );
-    if ( res != 0 ) // Не успешная операция обмена данными с контроллером.
+    if ( res != 0 ) // РќРµ СѓСЃРїРµС€РЅР°СЏ РѕРїРµСЂР°С†РёСЏ РѕР±РјРµРЅР° РґР°РЅРЅС‹РјРё СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј.
         {
         if ( err_retr_count >= PM_MAX_ERRORS_COUNT )
             {
@@ -208,7 +208,7 @@ int PAC_cmmctr::get_PAC_info()
             err_retr_count++;
             }        
         }
-    else            // Успешная операция обмена данными с контроллером.
+    else            // РЈСЃРїРµС€РЅР°СЏ РѕРїРµСЂР°С†РёСЏ РѕР±РјРµРЅР° РґР°РЅРЅС‹РјРё СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј.
         {
         *is_connected = true;
         err_retr_count = 0;
@@ -220,7 +220,7 @@ int PAC_cmmctr::get_PAC_info()
     if ( answer_size > 0 )
         { 
         int res = exec_Lua_str( answer,
-            "Ошибка получения данных о PAC" );
+            "РћС€РёР±РєР° РїРѕР»СѓС‡РµРЅРёСЏ РґР°РЅРЅС‹С… Рѕ PAC" );
 
         if( res != 0 )
             {
@@ -233,7 +233,7 @@ int PAC_cmmctr::get_PAC_info()
         if ( PAC_protocol_version != G_CURRENT_PROTOCOL_VERSION )
             {
             bug_log::msg.Format( 
-                _T( "Протокол PAC версии %d - должна быть %u!" ),
+                _T( "РџСЂРѕС‚РѕРєРѕР» PAC РІРµСЂСЃРёРё %d - РґРѕР»Р¶РЅР° Р±С‹С‚СЊ %u!" ),
                 PAC_protocol_version, G_CURRENT_PROTOCOL_VERSION );
 
             BUG_LOG.add_msg_once( PAC_name.c_str(), PAC_address.c_str() );
@@ -249,7 +249,7 @@ int PAC_cmmctr::get_PAC_info()
         if ( StrCmpW( in_name, wPAC_name ) != 0 )
             {
             bug_log::msg.Format( 
-                _T( "Имя PAC [ %s ] - \"%s\", в базе каналов - \"%s\"!" ), 
+                _T( "РРјСЏ PAC [ %s ] - \"%s\", РІ Р±Р°Р·Рµ РєР°РЅР°Р»РѕРІ - \"%s\"!" ), 
                 PAC_address.c_str(), in_name, wPAC_name );
 
             BUG_LOG.add_msg_once( PAC_name.c_str(), PAC_address.c_str() );
@@ -258,12 +258,12 @@ int PAC_cmmctr::get_PAC_info()
             }
 
         bug_log::msg.Format( 
-            _T( "Версия драйвера: PAC - %d, сервер - %u; имя PAC - \"%s\"." ),
+            _T( "Р’РµСЂСЃРёСЏ РґСЂР°Р№РІРµСЂР°: PAC - %d, СЃРµСЂРІРµСЂ - %u; РёРјСЏ PAC - \"%s\"." ),
             PAC_protocol_version, G_CURRENT_PROTOCOL_VERSION, wPAC_name );
         BUG_LOG.add_msg( PAC_name.c_str(), PAC_address.c_str() );
         
-        //Новая функциональность, для доработки.
-        //Проверка на сброс параметров в PAC.
+        //РќРѕРІР°СЏ С„СѓРЅРєС†РёРѕРЅР°Р»СЊРЅРѕСЃС‚СЊ, РґР»СЏ РґРѕСЂР°Р±РѕС‚РєРё.
+        //РџСЂРѕРІРµСЂРєР° РЅР° СЃР±СЂРѕСЃ РїР°СЂР°РјРµС‚СЂРѕРІ РІ PAC.
         //PAC_params_CRC = get_int_param_from_Lua( "params_CRC", 
         //    "int PAC_cmmctr::get_PAC_info()" );
 
@@ -295,7 +295,7 @@ int PAC_cmmctr::get_PAC_devices()
         devices_request_id = ( ( u_int_2* ) answer )[ 0 ]; 
 
         int res = exec_Lua_str( answer + 2,
-            "Ошибка получения объектов PAC" );
+            "РћС€РёР±РєР° РїРѕР»СѓС‡РµРЅРёСЏ РѕР±СЉРµРєС‚РѕРІ PAC" );
 
         if( res != 0 )
             {
@@ -317,7 +317,7 @@ PAC_cmmctr::LOAD_RESULTS PAC_cmmctr::get_PAC_all_devices_states()
     gc_counter++;
     if ( gc_counter % PM_GARBAGE_CYCLE == 0 )
         {
-        // Полная уборка мусора каждые n итераций.
+        // РџРѕР»РЅР°СЏ СѓР±РѕСЂРєР° РјСѓСЃРѕСЂР° РєР°Р¶РґС‹Рµ n РёС‚РµСЂР°С†РёР№.
         lua_gc( PAC_Lua_state, LUA_GCCOLLECT, 0 ); 
         }
 
@@ -338,7 +338,7 @@ PAC_cmmctr::LOAD_RESULTS PAC_cmmctr::get_PAC_all_devices_states()
 
     char buff[ 1 ] = { device_communicator::CMD_GET_DEVICES_STATES };            
     int res = cmmctr->send_2_PAC( PAC_CMMCTR_SERVICE_ID, buff, sizeof( buff ) );
-    if ( res != 0 ) // Неуспешная операция обмена данными с контроллером.
+    if ( res != 0 ) // РќРµСѓСЃРїРµС€РЅР°СЏ РѕРїРµСЂР°С†РёСЏ РѕР±РјРµРЅР° РґР°РЅРЅС‹РјРё СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј.
         {
         if ( err_retr_count >= PM_MAX_ERRORS_COUNT )
             {
@@ -349,7 +349,7 @@ PAC_cmmctr::LOAD_RESULTS PAC_cmmctr::get_PAC_all_devices_states()
             err_retr_count++;
             }        
         }
-    else            // Успешная операция обмена данными с контроллером.
+    else            // РЈСЃРїРµС€РЅР°СЏ РѕРїРµСЂР°С†РёСЏ РѕР±РјРµРЅР° РґР°РЅРЅС‹РјРё СЃ РєРѕРЅС‚СЂРѕР»Р»РµСЂРѕРј.
         {
         *is_connected = true;
         err_retr_count = 0;
@@ -365,7 +365,7 @@ PAC_cmmctr::LOAD_RESULTS PAC_cmmctr::get_PAC_all_devices_states()
             }
 
         int res = exec_Lua_str( answer + 2,
-            "Ошибка получения состояния объектов PAC" );
+            "РћС€РёР±РєР° РїРѕР»СѓС‡РµРЅРёСЏ СЃРѕСЃС‚РѕСЏРЅРёСЏ РѕР±СЉРµРєС‚РѕРІ PAC" );
 
         if( res != 0 )
             {
@@ -375,7 +375,7 @@ PAC_cmmctr::LOAD_RESULTS PAC_cmmctr::get_PAC_all_devices_states()
             }
 
         res = exec_Lua_str( tags_str.c_str(), 
-            "Ошибка обновления тегов состояния объектов PAC" );
+            "РћС€РёР±РєР° РѕР±РЅРѕРІР»РµРЅРёСЏ С‚РµРіРѕРІ СЃРѕСЃС‚РѕСЏРЅРёСЏ РѕР±СЉРµРєС‚РѕРІ PAC" );
 
         for ( u_int i = 0 ; i < tags_v.size(); i++ )
             { 
@@ -420,7 +420,7 @@ void PAC_cmmctr::get_tag_str_value( u_int tag_id, bool &is_exist_tag,
             } if ( lua_isnumber( PAC_Lua_state, -1 ) )
             {
             bug_log::msg.Format( 
-                _T( "Тег %u имеет числовой тип, а на сервере указан как строковый!" ),
+                _T( "РўРµРі %u РёРјРµРµС‚ С‡РёСЃР»РѕРІРѕР№ С‚РёРї, Р° РЅР° СЃРµСЂРІРµСЂРµ СѓРєР°Р·Р°РЅ РєР°Рє СЃС‚СЂРѕРєРѕРІС‹Р№!" ),
                 tag_id );
 
             BUG_LOG.add_msg( PAC_name.c_str(), PAC_address.c_str() );
@@ -532,13 +532,13 @@ void PAC_cmmctr::add_exist_tag( const char *tag_name, u_int tag_id )
     char cmd[ MAX_CMD_SIZE ];
 
     snprintf( cmd, MAX_CMD_SIZE, "tags[%u]=t.%s\n", tag_id, tag_name );
-    exec_Lua_str( cmd, "Ошибка обновления добавленного тега" );
+    exec_Lua_str( cmd, "РћС€РёР±РєР° РѕР±РЅРѕРІР»РµРЅРёСЏ РґРѕР±Р°РІР»РµРЅРЅРѕРіРѕ С‚РµРіР°" );
         
     if ( tags_str.find( cmd ) != std::string::npos )
         {
         CString tmp = tag_name;
         bug_log::msg.Format( 
-            _T( "Тег \'%s\' уже добавлен в список тегов (возможно имеет неверный тип)!" ),
+            _T( "РўРµРі \'%s\' СѓР¶Рµ РґРѕР±Р°РІР»РµРЅ РІ СЃРїРёСЃРѕРє С‚РµРіРѕРІ (РІРѕР·РјРѕР¶РЅРѕ РёРјРµРµС‚ РЅРµРІРµСЂРЅС‹Р№ С‚РёРї)!" ),
             tmp );
         BUG_LOG.add_msg( PAC_name.c_str(), PAC_address.c_str() );
         }
@@ -559,16 +559,16 @@ abstract_cmmctr* PAC_cmmctr::get_cmmctr()
 //-----------------------------------------------------------------------------
 int PAC_cmmctr::clear_tags()
     {
-    // Уборка мусора.
+    // РЈР±РѕСЂРєР° РјСѓСЃРѕСЂР°.
     lua_gc( PAC_Lua_state, LUA_GCSTOP, 0 );
     
-    //-Инициализация таблицы тегов.
+    //-РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ С‚Р°Р±Р»РёС†С‹ С‚РµРіРѕРІ.
     int res = exec_Lua_str( "tags = {}", "clear_tags" );
 
     tags_str.clear();
     tags_v.clear();
 
-    // Уборка мусора.
+    // РЈР±РѕСЂРєР° РјСѓСЃРѕСЂР°.
     lua_gc( PAC_Lua_state, LUA_GCRESTART, 0 );
     lua_gc( PAC_Lua_state, LUA_GCCOLLECT, 0 );
     return res;
@@ -587,7 +587,7 @@ void PAC_cmmctr::set_tag_Lua_cmd( const char *cmd )
         "res", "set_value(...)" );
 
     const int BUFF_SIZE = 1000;
-    if ( str_res != 0 && strlen( str_res ) < BUFF_SIZE - 1 ) //Корректность строки скрипта.
+    if ( str_res != 0 && strlen( str_res ) < BUFF_SIZE - 1 ) //РљРѕСЂСЂРµРєС‚РЅРѕСЃС‚СЊ СЃС‚СЂРѕРєРё СЃРєСЂРёРїС‚Р°.
         {
         char buff[ BUFF_SIZE ] = { 0 };
         buff[ 0 ] = device_communicator::CMD_EXEC_DEVICE_COMMAND;
@@ -625,9 +625,9 @@ int PAC_cmmctr::check_PAC_params()
     FILE *f = fopen( file_name, "r" );
     if ( f == NULL ) 
         {
-        // Не восстанавливаем параметры.
+        // РќРµ РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РїР°СЂР°РјРµС‚СЂС‹.
         bug_log::msg.Format( 
-            _T( "Файл параметров \"%s\" отсутствует - не восстанавливаем их." ),
+            _T( "Р¤Р°Р№Р» РїР°СЂР°РјРµС‚СЂРѕРІ \"%s\" РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚ - РЅРµ РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РёС…." ),
             file_name );
         BUG_LOG.add_msg( get_name(), get_address() );  
 
@@ -645,10 +645,10 @@ int PAC_cmmctr::check_PAC_params()
     if ( is_reset_params )
         {
         bug_log::msg.Format( 
-            _T( "Параметры в PAC были сброшены к значениям по умолчанию." ) );
+            _T( "РџР°СЂР°РјРµС‚СЂС‹ РІ PAC Р±С‹Р»Рё СЃР±СЂРѕС€РµРЅС‹ Рє Р·РЅР°С‡РµРЅРёСЏРј РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ." ) );
         BUG_LOG.add_warning_msg( PAC_name.c_str(), PAC_address.c_str() );
 
-        //Передача в PAC сохраненных ранее параметров.
+        //РџРµСЂРµРґР°С‡Р° РІ PAC СЃРѕС…СЂР°РЅРµРЅРЅС‹С… СЂР°РЅРµРµ РїР°СЂР°РјРµС‚СЂРѕРІ.
         fseek( f, 0, SEEK_END );
         int str_size = ftell( f );
         fseek( f, 0, SEEK_SET ) ; 
@@ -676,7 +676,7 @@ int PAC_cmmctr::check_PAC_params()
                     get_param_file_name( file_name, sizeof( file_name ) );
 
                     bug_log::msg.Format( 
-                        _T( "Параметры в PAC были успешно восстановлены из \"%s\"." ),
+                        _T( "РџР°СЂР°РјРµС‚СЂС‹ РІ PAC Р±С‹Р»Рё СѓСЃРїРµС€РЅРѕ РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅС‹ РёР· \"%s\"." ),
                         file_name );
                     BUG_LOG.add_msg( PAC_name.c_str(), PAC_address.c_str() );
                     params_restore_flag = true;
@@ -689,7 +689,7 @@ int PAC_cmmctr::check_PAC_params()
         if ( false == params_restore_flag )
             {
             bug_log::msg.Format( 
-                _T( "Ошибка восстановления параметров в PAC." ) );
+                _T( "РћС€РёР±РєР° РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ РїР°СЂР°РјРµС‚СЂРѕРІ РІ PAC." ) );
 
             BUG_LOG.add_error_msg( PAC_name.c_str(), PAC_address.c_str() );
             }
@@ -713,7 +713,7 @@ int PAC_cmmctr::get_PAC_params_CRC()
         if ( answer_size > 0 )
             { 
             int res = exec_Lua_str( answer,
-                "Ошибка получения данных о контрольной сумме параметров PAC" );
+                "РћС€РёР±РєР° РїРѕР»СѓС‡РµРЅРёСЏ РґР°РЅРЅС‹С… Рѕ РєРѕРЅС‚СЂРѕР»СЊРЅРѕР№ СЃСѓРјРјРµ РїР°СЂР°РјРµС‚СЂРѕРІ PAC" );
 
             if( res != 0 )
                 {
@@ -734,10 +734,10 @@ void PAC_cmmctr::get_param_file_name( char * file_name, int max_len )
     {
 
 #ifdef DEBUG
-    snprintf( file_name, max_len, "./Параметры PAC/%s.txt", 
+    snprintf( file_name, max_len, "./РџР°СЂР°РјРµС‚СЂС‹ PAC/%s.txt", 
         get_name() );
 #else
-    snprintf( file_name, max_len, "./drivers/Параметры PAC/%s.txt", 
+    snprintf( file_name, max_len, "./drivers/РџР°СЂР°РјРµС‚СЂС‹ PAC/%s.txt", 
         get_name() );
 #endif // DEBUG    
     }
@@ -748,7 +748,7 @@ int PAC_cmmctr::save_to_file( const char* file_name, const char * str )
     if ( f == NULL ) 
         {
         bug_log::msg.Format( 
-            _T( "Не удалось сохранить параметры в файл \"%s\" - %s." ),
+            _T( "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РїР°СЂР°РјРµС‚СЂС‹ РІ С„Р°Р№Р» \"%s\" - %s." ),
             file_name, strerror( GetLastError() ) );
         BUG_LOG.add_error_msg( get_name(), get_address() );
 
@@ -759,7 +759,7 @@ int PAC_cmmctr::save_to_file( const char* file_name, const char * str )
     fclose( f );
 
     bug_log::msg.Format( 
-        _T( "Файл параметров \"%s\" обновлен." ),
+        _T( "Р¤Р°Р№Р» РїР°СЂР°РјРµС‚СЂРѕРІ \"%s\" РѕР±РЅРѕРІР»РµРЅ." ),
         file_name );
     BUG_LOG.add_msg( get_name(), get_address() );
 
@@ -815,18 +815,18 @@ PAC_cmmctr_group::PAC_cmmctr_group()
 PAC_cmmctr* PAC_cmmctr_group::add_PAC( char* const PAC_address, 
     char* const PAC_name, UCHAR PAC_descr_id, int PAC_port, int timeout )
     {
-    //Создаем новый коммуникатор.
+    //РЎРѕР·РґР°РµРј РЅРѕРІС‹Р№ РєРѕРјРјСѓРЅРёРєР°С‚РѕСЂ.
     PAC_cmmctr *res = new PAC_cmmctr( PAC_address, PAC_name, PAC_descr_id,
         PAC_port, timeout );  
 
     bug_log::msg.Format( 
-        _T( "Новое описание PAC (№%d) было добавлено. Таймаут опроса - %d мсек." ),
+        _T( "РќРѕРІРѕРµ РѕРїРёСЃР°РЅРёРµ PAC (в„–%d) Р±С‹Р»Рѕ РґРѕР±Р°РІР»РµРЅРѕ. РўР°Р№РјР°СѓС‚ РѕРїСЂРѕСЃР° - %d РјСЃРµРє." ),
         res->get_description_id(), timeout );
     BUG_LOG.add_msg( res->get_name(), res->get_address() );
 
     PAC_descriptions[ PAC_descr_id ] = res;    
 
-    return res;  //Возвращаем добавленный контроллер.
+    return res;  //Р’РѕР·РІСЂР°С‰Р°РµРј РґРѕР±Р°РІР»РµРЅРЅС‹Р№ РєРѕРЅС‚СЂРѕР»Р»РµСЂ.
     }
 //-----------------------------------------------------------------------------
 PAC_cmmctr* PAC_cmmctr_group::get_PAC( int descr_id )
@@ -869,7 +869,7 @@ int tcp_cmmctr::InitLib()
         if ( WSAStartup( 0x202, &tmpWSAData ) )
             {
             bug_log::msg.Format( 
-                _T( "Ошибка инициализации сетевой библиотеки: %s\n" ),
+                _T( "РћС€РёР±РєР° РёРЅРёС†РёР°Р»РёР·Р°С†РёРё СЃРµС‚РµРІРѕР№ Р±РёР±Р»РёРѕС‚РµРєРё: %s\n" ),
                 WSA_Err_Decode( WSAGetLastError() ) );
             BUG_LOG.add_error_msg( "Driver", "" );            
             return 0;
@@ -924,7 +924,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
         if (!InitLib() )
             {
             bug_log::msg.Format( 
-                _T( "Фатальная ошибка. Сетевая библиотека не инициализирована." ) );
+                _T( "Р¤Р°С‚Р°Р»СЊРЅР°СЏ РѕС€РёР±РєР°. РЎРµС‚РµРІР°СЏ Р±РёР±Р»РёРѕС‚РµРєР° РЅРµ РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°РЅР°." ) );
             BUG_LOG.add_error_msg( "Driver", "" );
 
             LeaveCriticalSection( &m_cs );
@@ -937,21 +937,21 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
         if ( !Connect() )
             {
             BUG_LOG.set_error( is_errors[ EF_NO_CONNECTION ], PAC_name, 
-                ip_address, "Нет связи!" );
+                ip_address, "РќРµС‚ СЃРІСЏР·Рё!" );
 
             LeaveCriticalSection( &m_cs );
             return 1;
             }    
 
-        //Сбрасываем ошибку.
+        //РЎР±СЂР°СЃС‹РІР°РµРј РѕС€РёР±РєСѓ.
         BUG_LOG.reset_error( is_errors[ EF_NO_CONNECTION ], PAC_name, 
-            ip_address, "Нет связи!" );
+            ip_address, "РќРµС‚ СЃРІСЏР·Рё!" );
         }
 
     buff[0] = 's';
     buff[1] = Service_ID;
     buff[2] = 1;                 // FrameSingle.
-    buff[3] = ++pidx;            // Идентификатор пакета.
+    buff[3] = ++pidx;            // РРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ РїР°РєРµС‚Р°.
     buff[4] = ( char ) ( length >> 8 );
     buff[5] = length & 0xFF;
     memcpy(buff+6,data,length);
@@ -959,7 +959,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
     if ( send( sock, buff, length + 6, 0 ) == SOCKET_ERROR )
         {
         BUG_LOG.set_error( is_errors[ EF_SEND_ERROR ], PAC_name, 
-            ip_address, "Ошибка отсылки сообщения!" );
+            ip_address, "РћС€РёР±РєР° РѕС‚СЃС‹Р»РєРё СЃРѕРѕР±С‰РµРЅРёСЏ!" );
 
         Disconnect();
 
@@ -967,7 +967,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
         return 1;
         }
     BUG_LOG.reset_error( is_errors[ EF_SEND_ERROR ], PAC_name, 
-        ip_address, "Ошибка отсылки сообщения!" );
+        ip_address, "РћС€РёР±РєР° РѕС‚СЃС‹Р»РєРё СЃРѕРѕР±С‰РµРЅРёСЏ!" );
 
     static int recv_err_cnt = 0;
     int RECV_MAX_ERR_CNT = 3;
@@ -977,7 +977,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
     if ( 0 == res )
         {
         bug_log::msg.Format( 
-            _T( "PAC закрыл соединение." ) );
+            _T( "PAC Р·Р°РєСЂС‹Р» СЃРѕРµРґРёРЅРµРЅРёРµ." ) );
         BUG_LOG.add_msg( PAC_name, ip_address );
         Disconnect();
 
@@ -988,13 +988,13 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
     if ( res < 0 /*res == SOCKET_ERROR*/ )
         {
         BUG_LOG.set_error( is_errors[ EF_ANSWER_ERROR ], PAC_name, 
-            ip_address, "Ошибка получения ответа!" );
+            ip_address, "РћС€РёР±РєР° РїРѕР»СѓС‡РµРЅРёСЏ РѕС‚РІРµС‚Р°!" );
         recv_err_cnt++;
 
         if ( recv_err_cnt >= RECV_MAX_ERR_CNT )
             {
             BUG_LOG.add_warning_msg( PAC_name, 
-                ip_address, "Соединение разорвано." );            
+                ip_address, "РЎРѕРµРґРёРЅРµРЅРёРµ СЂР°Р·РѕСЂРІР°РЅРѕ." );            
             Disconnect();            
             }    
 
@@ -1003,13 +1003,13 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
         }
     recv_err_cnt = 0;
     BUG_LOG.reset_error( is_errors[ EF_ANSWER_ERROR ], PAC_name, 
-        ip_address, "Ошибка получения ответа!" );
+        ip_address, "РћС€РёР±РєР° РїРѕР»СѓС‡РµРЅРёСЏ РѕС‚РІРµС‚Р°!" );
 
 
     if ( in_buff[ 1 ] == 7 )
         {
         bug_log::msg.Format( 
-            _T( "Возвращена ошибка!" ) );
+            _T( "Р’РѕР·РІСЂР°С‰РµРЅР° РѕС€РёР±РєР°!" ) );
         BUG_LOG.add_warning_msg( PAC_name, ip_address );
 
         LeaveCriticalSection( &m_cs );
@@ -1017,11 +1017,11 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
         }    
     unsigned char *work_buff = ( unsigned char* ) in_buff;
 
-    //-Проверка на правильность заголовка блока данных от PAC.
+    //-РџСЂРѕРІРµСЂРєР° РЅР° РїСЂР°РІРёР»СЊРЅРѕСЃС‚СЊ Р·Р°РіРѕР»РѕРІРєР° Р±Р»РѕРєР° РґР°РЅРЅС‹С… РѕС‚ PAC.
     if ( work_buff[ 0 ] != 's' )                  //NetId         
         {
         bug_log::msg.Format( 
-            _T( "Возвращен ответ с неверным заголовком!" ) );
+            _T( "Р’РѕР·РІСЂР°С‰РµРЅ РѕС‚РІРµС‚ СЃ РЅРµРІРµСЂРЅС‹Рј Р·Р°РіРѕР»РѕРІРєРѕРј!" ) );
         BUG_LOG.add_warning_msg( PAC_name, ip_address );
         Disconnect();
 #ifdef DEBUG
@@ -1035,7 +1035,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
     if ( pidx != work_buff[ 2 ] )
         {
         bug_log::msg.Format( 
-            _T( "Возвращен ответ номер %d, а ожидался %d!" ),
+            _T( "Р’РѕР·РІСЂР°С‰РµРЅ РѕС‚РІРµС‚ РЅРѕРјРµСЂ %d, Р° РѕР¶РёРґР°Р»СЃСЏ %d!" ),
             work_buff[ 2 ], pidx );
         BUG_LOG.add_warning_msg( PAC_name, ip_address );
         Disconnect();
@@ -1052,7 +1052,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
     if ( 0 == answer_size )
         {
         bug_log::msg.Format( 
-            _T( "Длина ответа - 0!")  );
+            _T( "Р”Р»РёРЅР° РѕС‚РІРµС‚Р° - 0!")  );
         BUG_LOG.add_warning_msg( PAC_name, ip_address );
 #ifdef DEBUG
         //_DebugBreak();
@@ -1064,7 +1064,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
     if ( answer_size > P_MAX_BUFFER_SIZE )
         {
         bug_log::msg.Format( 
-            _T( "Длина ответа[ %d ] > максимальной длины[ %d ]!" ), 
+            _T( "Р”Р»РёРЅР° РѕС‚РІРµС‚Р°[ %d ] > РјР°РєСЃРёРјР°Р»СЊРЅРѕР№ РґР»РёРЅС‹[ %d ]!" ), 
             answer_size, P_MAX_BUFFER_SIZE );
         BUG_LOG.add_warning_msg( PAC_name, ip_address );
         answer_size = 0;
@@ -1085,7 +1085,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
         if ( res <= 0 /*res == SOCKET_ERROR*/ )
             {
             bug_log::msg.Format( 
-                _T( "Получена часть ответа от PAC!" ) );
+                _T( "РџРѕР»СѓС‡РµРЅР° С‡Р°СЃС‚СЊ РѕС‚РІРµС‚Р° РѕС‚ PAC!" ) );
             BUG_LOG.add_warning_msg( PAC_name, ip_address );
 
             answer_size = 0;
@@ -1103,7 +1103,7 @@ int tcp_cmmctr::send_2_PAC( UCHAR Service_ID, const char *data, UINT length )
     if ( 0 == r )
     	{
         bug_log::msg.Format( 
-            _T( "Размер исходный/после декомпрессии (%d/%d)! Возможно, превышен размер буфера!" ), 
+            _T( "Р Р°Р·РјРµСЂ РёСЃС…РѕРґРЅС‹Р№/РїРѕСЃР»Рµ РґРµРєРѕРјРїСЂРµСЃСЃРёРё (%d/%d)! Р’РѕР·РјРѕР¶РЅРѕ, РїСЂРµРІС‹С€РµРЅ СЂР°Р·РјРµСЂ Р±СѓС„РµСЂР°!" ), 
             answer_size, r  );
         BUG_LOG.add_warning_msg( PAC_name, ip_address );
     	}
@@ -1132,7 +1132,7 @@ int tcp_cmmctr::Connect()
     if (sock == INVALID_SOCKET)
         {
         bug_log::msg.Format( 
-            _T( "Ошибка создания сокета!" ) );
+            _T( "РћС€РёР±РєР° СЃРѕР·РґР°РЅРёСЏ СЃРѕРєРµС‚Р°!" ) );
         BUG_LOG.add_error_msg( PAC_name, ip_address );
         return 0;
         }
@@ -1143,18 +1143,18 @@ int tcp_cmmctr::Connect()
         setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, ( char* )&timeout, vlen) == SOCKET_ERROR )
         {
         bug_log::msg.Format( 
-            _T( "Ошибка установления параметров сокета!" ) );
+            _T( "РћС€РёР±РєР° СѓСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ РїР°СЂР°РјРµС‚СЂРѕРІ СЃРѕРєРµС‚Р°!" ) );
         BUG_LOG.add_error_msg( PAC_name, ip_address );
         return 0;
         }
 
-    //Переводим сокет в неблокирующий режим.
+    //РџРµСЂРµРІРѕРґРёРј СЃРѕРєРµС‚ РІ РЅРµР±Р»РѕРєРёСЂСѓСЋС‰РёР№ СЂРµР¶РёРј.
     u_long mode = 1;
     int res = ioctlsocket( sock, FIONBIO, &mode );
     if ( res == SOCKET_ERROR )
         {
         bug_log::msg.Format( 
-            _T( "Ошибка перевода сокета в неблокирующий режим!" ) );
+            _T( "РћС€РёР±РєР° РїРµСЂРµРІРѕРґР° СЃРѕРєРµС‚Р° РІ РЅРµР±Р»РѕРєРёСЂСѓСЋС‰РёР№ СЂРµР¶РёРј!" ) );
         BUG_LOG.add_error_msg( PAC_name, ip_address );
 
         closesocket( sock );
@@ -1172,7 +1172,7 @@ int tcp_cmmctr::Connect()
     //if ( res == SOCKET_ERROR )
     //    {
     //    snprintf( bug_log::msg, bug_log::C_MSG_SIZE,
-    //        "Ошибка подключения - %s", WSA_Err_Decode( WSAGetLastError() ) );        
+    //        "РћС€РёР±РєР° РїРѕРґРєР»СЋС‡РµРЅРёСЏ - %s", WSA_Err_Decode( WSAGetLastError() ) );        
     //    BUG_LOG.add_error_msg( PAC_name, ip_address );
     //    return 0;
     //    }
@@ -1186,32 +1186,32 @@ int tcp_cmmctr::Connect()
     tv.tv_usec = 0;
     int rc = select( ( int ) sock, &rdevents, 0, 0, &tv );
 
-    //Переводим сокет в блокирующий режим.
+    //РџРµСЂРµРІРѕРґРёРј СЃРѕРєРµС‚ РІ Р±Р»РѕРєРёСЂСѓСЋС‰РёР№ СЂРµР¶РёРј.
     mode = 0;
     res = ioctlsocket( sock, FIONBIO, &mode );
     if ( res == SOCKET_ERROR )
         {
         bug_log::msg.Format( 
-            _T( "Ошибка перевода сокета в блокирующий режим!" ) );
+            _T( "РћС€РёР±РєР° РїРµСЂРµРІРѕРґР° СЃРѕРєРµС‚Р° РІ Р±Р»РѕРєРёСЂСѓСЋС‰РёР№ СЂРµР¶РёРј!" ) );
         BUG_LOG.add_error_msg( PAC_name, ip_address );
         }   
 
     if ( SOCKET_ERROR == rc || 0 == rc )
         {
         BUG_LOG.set_error( is_errors[ EF_CONNECT_ERROR ], PAC_name, 
-            ip_address, "Ошибка установления соединения!" );
+            ip_address, "РћС€РёР±РєР° СѓСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ СЃРѕРµРґРёРЅРµРЅРёСЏ!" );
 
         closesocket( sock );
         return 0;
         }
     BUG_LOG.reset_error( is_errors[ EF_CONNECT_ERROR ], PAC_name, 
-        ip_address, "Ошибка установления соединения!" );
+        ip_address, "РћС€РёР±РєР° СѓСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ СЃРѕРµРґРёРЅРµРЅРёСЏ!" );
 
     res = recv( sock, in_buff, 255, 0 );
     if (SOCKET_ERROR == res)
         {
         bug_log::msg.Format( 
-            _T( "Ошибка получения ответа при подключении!" ) );
+            _T( "РћС€РёР±РєР° РїРѕР»СѓС‡РµРЅРёСЏ РѕС‚РІРµС‚Р° РїСЂРё РїРѕРґРєР»СЋС‡РµРЅРёРё!" ) );
         BUG_LOG.add_warning_msg( PAC_name, ip_address );
 
         closesocket( sock );
@@ -1228,20 +1228,20 @@ int tcp_cmmctr::recvtimeout( UINT s, char *buf, int len, int timeout, int usec )
     int n; 
     struct timeval tv; 
 
-    // настраиваем  file descriptor set 
+    // РЅР°СЃС‚СЂР°РёРІР°РµРј  file descriptor set 
     FD_ZERO( &fds ); 
     FD_SET( s, &fds ); 
 
-    // настраиваем время на таймаут 
+    // РЅР°СЃС‚СЂР°РёРІР°РµРј РІСЂРµРјСЏ РЅР° С‚Р°Р№РјР°СѓС‚ 
     tv.tv_sec = timeout; 
     tv.tv_usec = usec; 
 
-    // ждем таймаута или полученных данных
+    // Р¶РґРµРј С‚Р°Р№РјР°СѓС‚Р° РёР»Рё РїРѕР»СѓС‡РµРЅРЅС‹С… РґР°РЅРЅС‹С…
     n = select( s + 1, &fds, NULL, NULL, &tv ); 
     if ( 0 == n ) return -2;  // timeout! 
     if ( -1 == n ) return -1; // error 
 
-    // данные должны быть здесь, поэтому делаем обычный recv()
+    // РґР°РЅРЅС‹Рµ РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ Р·РґРµСЃСЊ, РїРѕСЌС‚РѕРјСѓ РґРµР»Р°РµРј РѕР±С‹С‡РЅС‹Р№ recv()
     return recv( s, buf, len, 0 ); 
     } 
 //-----------------------------------------------------------------------------

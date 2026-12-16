@@ -1,8 +1,8 @@
-#ifndef KONFIGIDS_H
+Ôªø#ifndef KONFIGIDS_H
 #define KONFIGIDS_H
 // ---------------------------------------------------------------------------
 //
-// IDs f¸r Konfigurationsparameter
+// IDs f—år Konfigurationsparameter
 // -------------------------------
 //
 //
@@ -10,7 +10,7 @@
 // Version v1.0
 //
 // Autor:	Dipl.-Ing. (FH) Holger Busse
-//			Dipl.-Ing. Sebastian Dreyﬂig
+//			Dipl.-Ing. Sebastian Drey–Øig
 //
 // (c) 2008 - 2018 KATHREIN Sachsen GmbH
 // ---------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-/****************************** Module Header ******************************\
+п»ї/****************************** Module Header ******************************\
 * Module Name:  SampleService.h
 * Project:      CppWindowsService
 * Copyright (c) Microsoft Corporation.
@@ -39,32 +39,32 @@ public:
     virtual void OnStart(DWORD dwArgc, PWSTR *pszArgv);
     virtual void OnStop();    
 
-    //Поток взаимодействия с сервером.
+    //РџРѕС‚РѕРє РІР·Р°РёРјРѕРґРµР№СЃС‚РІРёСЏ СЃ СЃРµСЂРІРµСЂРѕРј.
     static uintptr_t WINAPI server_communication_thread( LPVOID lpParameter );
 
     protected:
 
-    /// @brief Получение значения тега на основе его полного описания.
+    /// @brief РџРѕР»СѓС‡РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР° РЅР° РѕСЃРЅРѕРІРµ РµРіРѕ РїРѕР»РЅРѕРіРѕ РѕРїРёСЃР°РЅРёСЏ.
     ///
-    /// Внутренняя функция библиотеки.
+    /// Р’РЅСѓС‚СЂРµРЅРЅСЏСЏ С„СѓРЅРєС†РёСЏ Р±РёР±Р»РёРѕС‚РµРєРё.
     ///
-    /// @param [in]  tag             - полное описание тега.
-    /// @param [in]  tag_type        - тип значения тега.
-    /// @param [out] is_exist_tag    - найден ли тег.
-    /// @param [in]  use_only_tag_id - использовать только номер тега.
+    /// @param [in]  tag             - РїРѕР»РЅРѕРµ РѕРїРёСЃР°РЅРёРµ С‚РµРіР°.
+    /// @param [in]  tag_type        - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
+    /// @param [out] is_exist_tag    - РЅР°Р№РґРµРЅ Р»Рё С‚РµРі.
+    /// @param [in]  use_only_tag_id - РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ С‚РѕР»СЊРєРѕ РЅРѕРјРµСЂ С‚РµРіР°.
     ///
-    /// @return Значение тега.
+    /// @return Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°.
     static void* get_tag_value( in_tag_info &tag, TAG_VAL_TYPE tag_type, 
         GET_TAG_RES &res, bool use_only_tag_id = false );
 
-    /// @brief Запись в тег.
+    /// @brief Р—Р°РїРёСЃСЊ РІ С‚РµРі.
     ///
-    /// @param [in] tag_name            - имя тега.
-    /// @param [in] PAC_description_id  - номер описания PAC.
-    /// @param [in] value               - новое значение тега.
-    /// @param [in] tag_type            - тип значения тега.
+    /// @param [in] tag_name            - РёРјСЏ С‚РµРіР°.
+    /// @param [in] PAC_description_id  - РЅРѕРјРµСЂ РѕРїРёСЃР°РЅРёСЏ PAC.
+    /// @param [in] value               - РЅРѕРІРѕРµ Р·РЅР°С‡РµРЅРёРµ С‚РµРіР°.
+    /// @param [in] tag_type            - С‚РёРї Р·РЅР°С‡РµРЅРёСЏ С‚РµРіР°.
     ///
-    /// @return 0 - ок.
+    /// @return 0 - РѕРє.
     static int set_tag( const char *tag_name, u_char PAC_description_id,
         void *value,  TAG_VAL_TYPE tag_type );
 

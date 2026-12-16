@@ -1,4 +1,4 @@
-/****************************** Module Header ******************************\
+п»ї/****************************** Module Header ******************************\
 * Module Name:  CppWindowsService.cpp
 * Project:      CppWindowsService
 * Copyright (c) Microsoft Corporation.
@@ -50,7 +50,7 @@
 #define SERVICE_PASSWORD         NULL
 
 //-----------------------------------------------------------------------------
-// Используется для проверки соответствия DLL и версии в PAC.
+// РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РїСЂРѕРІРµСЂРєРё СЃРѕРѕС‚РІРµС‚СЃС‚РІРёСЏ DLL Рё РІРµСЂСЃРёРё РІ PAC.
 extern u_int_2 G_CURRENT_PROTOCOL_VERSION;
 
 //
