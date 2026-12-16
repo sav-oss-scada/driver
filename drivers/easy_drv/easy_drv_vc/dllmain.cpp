@@ -433,6 +433,15 @@ int set_tag( const char *tag_name, UCHAR PAC_description_id, void *value,
 //-----------------------------------------------------------------------------
 const int MAX_THREAD_END_WAIT_TIME = 10000;
 
+/// @brief Выгрузка узла базы каналов.
+///
+/// Экспортируемая функция библиотеки. Останавливает поток опроса
+/// контроллера узла и удаляет его описание. После выгрузки последнего
+/// узла драйвер завершает работу.
+///
+/// @param [in] prj_id - номер узла базы каналов.
+///
+/// @return 0 - ок, 1 - недопустимый номер узла.
 EXPORT int __stdcall stop_driver_thread( int prj_id )
     {
     if ( prj_id > MAX_PROJECTS_CNT )
@@ -472,6 +481,15 @@ EXPORT int __stdcall stop_driver_thread( int prj_id )
     }
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
+/// @brief Загрузка узла базы каналов.
+///
+/// Экспортируемая функция библиотеки. Связь с контроллером здесь не
+/// устанавливается: поток опроса запускается при первом чтении тега
+/// узла через get_value() или get_str_value().
+///
+/// @param [in] prj_id - номер узла базы каналов.
+///
+/// @return 0.
 EXPORT int __stdcall init_driver_thread( int prj_id )
     {    
     g_thread_is_terminated[ prj_id ] = 0;
@@ -506,15 +524,17 @@ EXPORT double __stdcall get_value( in_tag_info &tag )
 //-----------------------------------------------------------------------------
 /// @brief Получение значения тега на основе его частичного описания.
 ///
-/// Экспортируемая функция библиотеки.
+/// Экспортируемая функция библиотеки. Работает только для тегов, которые
+/// уже читались через get_value() или get_str_value(): опрос узла не
+/// запускает, а имени тега не знает.
 ///
 /// @param [in]  tag_id - номер тега.
 /// @param [in]  PAC_description_id - номер описания контроллера 
 /// (узла базы каналов).
-/// @param [out] result - признак удачной записи значения тега:
+/// @param [out] result - признак успешного чтения значения тега:
 /// 1 - неудачно, 0 - ок.
 ///
-/// @return Значение тега.
+/// @return Значение тега, при ошибке - 0.
 EXPORT double __stdcall get_value2( UINT tag_id, UCHAR PAC_description_id,
     UCHAR &result )
     {
@@ -554,15 +574,17 @@ EXPORT char* __stdcall get_str_value( in_tag_info &tag )
 //-----------------------------------------------------------------------------
 /// @brief Получение строкового значения тега на основе его частичного описания.
 ///
-/// Экспортируемая функция библиотеки.
+/// Экспортируемая функция библиотеки. Работает только для тегов, которые
+/// уже читались через get_value() или get_str_value(): опрос узла не
+/// запускает, а имени тега не знает.
 ///
 /// @param [in]  tag_id - номер тега.
 /// @param [in]  PAC_description_id - номер описания контроллера 
 /// (узла базы каналов).
-/// @param [out] result - признак удачной записи значения тега:
+/// @param [out] result - признак успешного чтения значения тега:
 /// 1 - неудачно, 0 - ок.
 ///
-/// @return Значение тега.
+/// @return Значение тега, при ошибке - 0 (нулевой указатель).
 EXPORT char* __stdcall get_str_value2( UINT tag_id, UCHAR PAC_description_id,
     UCHAR &result )
     {
@@ -591,9 +613,9 @@ EXPORT char* __stdcall get_str_value2( UINT tag_id, UCHAR PAC_description_id,
 ///
 /// @param [in] tag - полное описание тега.
 /// @param [in] value - записываемое в тег значение.
-/// @param [in] type - тип значения тега.
+/// @param [in] type - не используется, значение записывается как число.
 ///
-/// @return Новое значение тега.
+/// @return 0. Ответ контроллера на команду не проверяется.
 EXPORT int __stdcall set_value( in_tag_info &tag, double value, TAG_VAL_TYPE type )
     {
     return set_tag( tag.tag_name, tag.PAC_descr_id, &value, T_NUMBER );    
@@ -606,7 +628,7 @@ EXPORT int __stdcall set_value( in_tag_info &tag, double value, TAG_VAL_TYPE typ
 /// @param [in] tag - полное описание тега.
 /// @param [in] str_value - записываемое в тег значение.
 ///
-/// @return Признак успешной записи: 0 - ок, 1 - ошибка.
+/// @return 0. Ответ контроллера на команду не проверяется.
 EXPORT int __stdcall set_str_value( in_tag_info &tag, char *str_value )
     {
     return set_tag( tag.tag_name, tag.PAC_descr_id, str_value, T_STRING );

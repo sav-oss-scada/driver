@@ -31,7 +31,7 @@ PROJECT_NAME           = "Easy driver"
 # This could be handy for archiving the generated documentation or 
 # if some version control system is used.
 
-PROJECT_NUMBER         = 1
+PROJECT_NUMBER         = 1.5.1.0
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description 
 # for a project that appears at the top of each page and should give viewer 
@@ -620,8 +620,8 @@ WARN_LOGFILE           =
 # with spaces.
 
 INPUT                  = ../.. \
-                         ../../../../common/util/snprintf.c \
-                         ../../../../common/util/snprintf.h \
+                         ../../../../common/PAC-driver/g_device.h \
+                         ../../../../common/PAC-driver/errors.h \
                          ../../easy_drv_vc
 
 # This tag can be used to specify the character encoding of the source files 
