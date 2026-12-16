@@ -104,3 +104,9 @@ if(DRV_DEPLOY_DIR)
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
             $<TARGET_FILE:${PROJECT_NAME}> ${DRV_DEPLOY_DIR})
 endif()
+
+# The log window switch is read from easy_drv.ini located next to the
+# loaded DLL, so put the template into the build output (issue #12).
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${DRIVER_DIR}/easy_drv.ini $<TARGET_FILE_DIR:${PROJECT_NAME}>)
