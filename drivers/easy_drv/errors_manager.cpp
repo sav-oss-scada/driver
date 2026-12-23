@@ -167,8 +167,12 @@ int alarm_manager::add_no_PAC_connection_error( const char *PAC_name,
         char PAC_name_utf8[ 768 ] = "";
         convert_windows1251_to_utf8( PAC_name_utf8, PAC_name_safe );
 
+        // Хост для версии 104 читает всё описание как UTF-8 (get_alarms()
+        // перекодирует его в Windows-1251), поэтому литерал тоже должен
+        // быть в UTF-8: иначе смешанная строка не конвертируется целиком
+        // и имя проекта в аварии приходит в неправильной кодировке.
         snprintf( descr, sizeof( descr ),
-            "Нет связи с контроллером проекта '%s' (%s)!",
+            u8"Нет связи с контроллером проекта '%s' (%s)!",
             PAC_name_utf8, PAC_IP_safe );
         }
     else
@@ -192,8 +196,11 @@ int alarm_manager::add_no_PAC_connection_error( const char *PAC_name,
         "alarms[ %u ][ 1 ] = {\n", (unsigned)project_description_id );
     off = append_fmt( str, C_STR_SZ, off,
         "description = \"%s\",\n", descr_esc );
+    // Группа для 104 тоже передаётся в UTF-8 (см. описание выше).
     off = append_fmt( str, C_STR_SZ, off,
-        "group       = 'Авария',\n" );
+        ( PAC_protocol_version > G_NON_UNICODE_VERSION )
+            ? u8"group       = 'Авария',\n"
+            : "group       = 'Авария',\n" );
     off = append_fmt( str, C_STR_SZ, off,
         "type        = AT_SPECIAL,\n" );
     off = append_fmt( str, C_STR_SZ, off,
